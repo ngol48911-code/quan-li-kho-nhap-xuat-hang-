@@ -1,0 +1,151 @@
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* Khung thanh menu bên trái */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #24303c;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+/* Phần logo trên cùng của sidebar */
+.sidebar-logo {
+    background-color: #2196f3;
+    height: 58px;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+/* Danh sách menu chính */
+.sidebar-menu .nav-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-menu .nav-link {
+    padding: 13px 18px;
+    color: #b0bec5;
+    font-size: 13.5px;
+}
+
+.sidebar-menu .nav-link:hover {
+    background-color: #2f3e4d;
+    color: #ffffff;
+}
+
+.sidebar-menu .nav-link.active {
+    background-color: #324354;
+    color: #ffffff;
+    font-weight: 600;
+    border-left: 3px solid #2196f3;
+}
+
+.menu-icon {
+    margin-right: 12px;
+    width: 18px;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.arrow {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Menu con xổ xuống */
+.submenu {
+    background-color: #1c2630;
+}
+
+.submenu .nav-link {
+    padding: 10px 18px 10px 44px;
+    font-size: 13px;
+    color: #90a4ae;
+}
+
+.submenu .nav-link:hover {
+    background-color: #263340;
+    color: #ffffff;
+}
+
+/* ============================= */
+/* MAIN CONTENT */
+/* ============================= */
+
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh;
+    background-color: #f5f6fa;
+}
+
+/* ============================= */
+/* TOPBAR */
+/* ============================= */
+
+.topbar {
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.topbar-left h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.topbar-left p {
+    margin: 5px 0 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.user-name {
+    background: #e9f0ff;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+/* ============================= */
+/* DASHBOARD INTRO */
+/* ============================= */
+
+.dashboard-intro {
+    background: linear-gradient(135deg, #0d6efd, #4f8cff);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-intro h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.dashboard-intro p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 0;
+    max-width: 800px;
+}

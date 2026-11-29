@@ -1,75 +1,40 @@
 <?php
-require_once('../../includes/load.php');
+require_once(__DIR__ . '/../../includes/load.php');
 page_require_level(1);
-
-// Đếm tổng sản phẩm
-$sql = "SELECT COUNT(*) AS tong FROM products";
-$result = mysqli_query($con, $sql);
-$row = mysqli_fetch_assoc($result);
-$tong_san_pham = $row['tong'];
 ?>
 
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard</title>
+<?php include_once(__DIR__ . '/../../layout/header.php'); ?>
+<?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<div class="main-content">
 
-<body>
-
-<div class="container mt-4">
-
-    <h1 class="mb-4">DASHBOARD</h1>
-
-    <div class="row">
-
-        <!-- Tổng sản phẩm -->
-        <div class="col-md-3 mb-3">
-            <div class="card bg-primary text-white">
-                <div class="card-body">
-                    <h5>Tổng sản phẩm</h5>
-                    <h2><?php echo $tong_san_pham; ?></h2>
-                </div>
-            </div>
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <h5>Dashboard</h5>
+            <p>Chào mừng bạn đến với hệ thống quản lý kho hàng</p>
         </div>
 
-        <!-- Danh mục -->
-        <div class="col-md-3 mb-3">
-            <div class="card bg-success text-white">
-                <div class="card-body">
-                    <h5>Danh mục</h5>
-                    <h2>0</h2>
-                </div>
-            </div>
+        <div class="topbar-right">
+            <span><?php echo date('d/m/Y'); ?></span>
+            <span class="user-name">
+                <?php echo isset($_SESSION['name']) ? $_SESSION['name'] : 'Admin'; ?>
+            </span>
         </div>
+    </div>
 
-        <!-- Phiếu nhập -->
-        <div class="col-md-3 mb-3">
-            <div class="card bg-warning text-dark">
-                <div class="card-body">
-                    <h5>Phiếu nhập</h5>
-                    <h2>0</h2>
-                </div>
-            </div>
-        </div>
+    <!-- Dashboard Introduction -->
+    <div class="dashboard-intro">
 
-        <!-- Phiếu xuất -->
-        <div class="col-md-3 mb-3">
-            <div class="card bg-danger text-white">
-                <div class="card-body">
-                    <h5>Phiếu xuất</h5>
-                    <h2>0</h2>
-                </div>
-            </div>
-        </div>
+        <h1>Chào mừng đến với hệ thống quản lý kho hàng!</h1>
+
+        <p>
+            Hệ thống giúp bạn quản lý sản phẩm, danh mục hàng hóa,
+            nhập xuất kho và theo dõi hoạt động kho hàng một cách thuận tiện.
+        </p>
 
     </div>
 
 </div>
 
-</body>
-</html>
+<?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
