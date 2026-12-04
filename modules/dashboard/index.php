@@ -73,7 +73,7 @@ $total_orders = $result_orders ? mysqli_fetch_assoc($result_orders)['total'] : 0
 
         <h2>
             <span class="intro-icon">📦</span>
-            Hệ thống Quản lý Kho hàng Lộc Phụ Hồ
+            Hệ thống Quản lý Kho hàng HUMG
         </h2>
 
         <p>
@@ -125,7 +125,5 @@ $total_orders = $result_orders ? mysqli_fetch_assoc($result_orders)['total'] : 0
     </div>
 
     <?php include_once(__DIR__ . '/../../layout/dashboard_tables.php'); ?>
-
 </div>
-
 <?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
