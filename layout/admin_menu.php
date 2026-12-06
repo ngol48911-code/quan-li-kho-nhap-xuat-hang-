@@ -17,7 +17,7 @@
             <span class="arrow ms-auto">&#9662;</span>
         </a>
         <ul id="menu-nguoi-dung" class="collapse list-unstyled submenu">
-            <li><a href="modules/users/group.php" class="nav-link">&#8226; Nhóm người dùng</a></li>
+            <li><a href="modules/users/groups.php" class="nav-link">&#8226; Nhóm người dùng</a></li>
             <li><a href="modules/users/users.php" class="nav-link">&#8226; Danh sách người dùng</a></li>
         </ul>
     </li>

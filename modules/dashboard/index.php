@@ -151,5 +151,4 @@ $total_orders = $result_orders ? mysqli_fetch_assoc($result_orders)['total'] : 0
     </div>
 
 </div>
-
 <?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
