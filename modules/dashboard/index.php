@@ -1,3 +1,4 @@
+
 <?php
 require_once(__DIR__ . '/../../includes/load.php');
 page_require_level(1);
@@ -29,33 +30,7 @@ $total_orders = $result_orders ? mysqli_fetch_assoc($result_orders)['total'] : 0
 <div class="main-content">
 
     <!-- TOPBAR -->
-    <div class="topbar">
-
-        <div class="topbar-left">
-
-            <div class="search-box">
-                <span class="search-icon">🔍</span>
-                <input type="text" placeholder="Tìm kiếm sản phẩm, đơn hàng...">
-            </div>
-
-            <div class="date-box">
-                <span>📅</span>
-                <span>Hôm nay: <?php echo date('d/m/Y'); ?></span>
-            </div>
-
-        </div>
-
-        <div class="topbar-right">
-            <div class="user-name">
-                <?php
-                echo isset($_SESSION['name'])
-                    ? htmlspecialchars($_SESSION['name'])
-                    : 'Admin User';
-                ?>
-            </div>
-        </div>
-
-    </div>
+    <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
 
     <!-- PAGE TITLE -->
     <div class="dashboard-heading">
@@ -69,19 +44,7 @@ $total_orders = $result_orders ? mysqli_fetch_assoc($result_orders)['total'] : 0
     </div>
 
     <!-- DASHBOARD INTRO -->
-    <div class="dashboard-intro">
-
-        <h2>
-            <span class="intro-icon">📦</span>
-            Hệ thống Quản lý Kho hàng Lộc Phụ Hồ
-        </h2>
-
-        <p>
-            Theo dõi số lượng hàng hóa tồn kho, sản phẩm bán chạy nhất
-            và danh sách các giao dịch đơn hàng gần đây.
-        </p>
-
-    </div>
+    <?php include_once(__DIR__ . '/../../layout/dashboard_intro.php'); ?>
 
     <!-- STATISTICS -->
     <div class="dashboard-stats">
@@ -151,7 +114,6 @@ $total_orders = $result_orders ? mysqli_fetch_assoc($result_orders)['total'] : 0
                             </td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
 
@@ -181,7 +143,6 @@ $total_orders = $result_orders ? mysqli_fetch_assoc($result_orders)['total'] : 0
                             </td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
 
