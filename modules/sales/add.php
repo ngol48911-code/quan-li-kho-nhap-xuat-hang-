@@ -6,7 +6,7 @@ $error = '';
 $product_id = '';
 $qty = 1;
 $price = '';
-$customer = 'Khách lẻ';
+$customer = '';
 $date = date('Y-m-d');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -97,13 +97,13 @@ $products = mysqli_query($con, "SELECT id, name, sale_price FROM products ORDER 
 
                 <div class="col-md-6">
                     <label class="form-label">Khách hàng <span class="text-danger">*</span></label>
-                    <input type="text" name="customer" class="form-control" maxlength="255"
+                    <input type="text" placeholder="Nhập tên khách hàng" name="customer"  class="form-control" maxlength="255"
                            value="<?php echo htmlspecialchars($customer); ?>" required>
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Đơn giá (VNĐ) <span class="text-danger">*</span></label>
-                    <input type="number" name="price" id="price" class="form-control" min="1" step="1"
+                    <input type="number" placeholder="Nhập đơn giá" name="price" id="price" class="form-control" min="1" step="1"
                            value="<?php echo htmlspecialchars($price); ?>" required>
                 </div>
 
@@ -115,15 +115,5 @@ $products = mysqli_query($con, "SELECT id, name, sale_price FROM products ORDER 
         </div>
     </div>
 </div>
-
-<script>
-// Tự điền giá bán tham khảo khi chọn sản phẩm.
-document.getElementById('product_id').addEventListener('change', function () {
-    var option = this.options[this.selectedIndex];
-    if (option.dataset.price) {
-        document.getElementById('price').value = Math.round(option.dataset.price);
-    }
-});
-</script>
 
 <?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
