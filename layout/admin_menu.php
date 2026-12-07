@@ -63,8 +63,8 @@
             <span class="arrow ms-auto">&#9662;</span>
         </a>
         <ul id="menu-ban-hang" class="collapse list-unstyled submenu">
-            <li><a href="modules/sales/sales.php" class="nav-link">&#8226; Danh sách đơn hàng</a></li>
-            <li><a href="modules/sales/add_sale.php" class="nav-link">&#8226; Tạo đơn hàng mới</a></li>
+            <li><a href="index.php?page=sales" class="nav-link">&#8226; Danh sách đơn hàng</a></li>
+            <li><a href="index.php?page=sale_add" class="nav-link">&#8226; Tạo đơn hàng mới</a></li>
         </ul>
     </li>
 
