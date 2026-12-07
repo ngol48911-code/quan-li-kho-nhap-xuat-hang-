@@ -22,7 +22,6 @@ $status = isset($_GET['status']) ? $_GET['status'] : '';
 <?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
 
 <div class="main-content">
-    <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
 
     <div class="dashboard-heading">
         <h2>Quản Lý Bán Hàng</h2>
