@@ -18,7 +18,7 @@ $messages = [
 $status = isset($_GET['status']) ? $_GET['status'] : '';
 ?>
 
-<?php include_once(__DIR__ . '/../../layout/header.php'); ?>
+ <?php include_once(__DIR__ . '/../../layout/header.php'); ?> 
 <?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
 
 <div class="main-content">
