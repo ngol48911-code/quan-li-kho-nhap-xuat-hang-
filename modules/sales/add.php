@@ -53,7 +53,6 @@ $products = mysqli_query($con, "SELECT id, name, sale_price FROM products ORDER 
 <?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
 
 <div class="main-content">
-
     <div class="dashboard-heading">
         <h2>Thêm Đơn Bán Hàng</h2>
         <div class="breadcrumb">
