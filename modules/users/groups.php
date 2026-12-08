@@ -2,7 +2,7 @@
 include_once(__DIR__ . '/../../includes/load.php');
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ./index.php");
+    header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
 }
 
@@ -10,13 +10,25 @@ $sql = "SELECT * FROM `user_groups` ORDER BY group_level ASC";
 $result = mysqli_query($con, $sql);
 ?>
 
-<?php include_once(__DIR__ . '/../../layout/header.php'); ?>
+<?php include __DIR__ . '/../../layout/header.php'; ?>
+<?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
-<div class="container-fluid py-4">
-    <div class="card shadow-sm">
+<div class="main-content">
+    <?php include __DIR__ . '/../../layout/topbar.php'; ?>
+
+    <div class="dashboard-heading">
+        <h2>Quản Lý Nhóm Người Dùng</h2>
+        <div class="breadcrumb">
+            <span>Trang chủ</span>
+            <span>/</span>
+            <span>Nhóm người dùng</span>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center bg-white py-3">
             <h5 class="mb-0 fw-bold">NHÓM NGƯỜI DÙNG</h5>
-            <a href="add_group.php" class="btn btn-primary btn-sm">+ Thêm nhóm mới</a>
+            <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=add_group" class="btn btn-primary btn-sm">+ Thêm nhóm mới</a>
         </div>
 
         <div class="card-body p-0">
@@ -51,14 +63,14 @@ $result = mysqli_query($con, $sql);
                                         ?>
                                     </td>
                                     <td class="text-center">
-                                        <a href="edit_group.php?id=<?php echo $row['id']; ?>" class="btn btn-warning btn-sm">Sửa</a>
-                                        <a href="delete_group.php?id=<?php echo $row['id']; ?>"
+                                        <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_group&id=<?php echo $row['id']; ?>" class="btn btn-warning btn-sm">Sửa</a>
+                                        <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=delete_group&id=<?php echo $row['id']; ?>"
                                            class="btn btn-danger btn-sm"
                                            onclick="return confirm('Bạn có chắc chắn muốn xóa nhóm này?');">Xóa</a>
                                     </td>
                                 </tr>
                         <?php
-                            } // Đóng vòng while ở ĐÂY (sau thẻ </tr>)
+                            }
                         } else {
                         ?>
                             <tr>
@@ -76,4 +88,4 @@ $result = mysqli_query($con, $sql);
     </div>
 </div>
 
-<?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
+<?php include __DIR__ . '/../../layout/footer.php'; ?>

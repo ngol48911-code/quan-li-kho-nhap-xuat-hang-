@@ -1,7 +1,7 @@
 <?php
-include '../../includes/load.php';
+require_once(__DIR__ . '/../../includes/load.php');
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../../index.php");
+    header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
 }
 if (isset($_GET['id'])) {
@@ -15,7 +15,7 @@ $group = mysqli_fetch_assoc($res_find);
 if (!$group) {
     echo "<script>
             alert('Không tìm thấy nhóm người dùng');
-            window.location.href = 'groups.php';
+            window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=groups';
           </script>";
     exit();
 }
@@ -44,7 +44,7 @@ if (isset($_POST['btn_update_group'])) {
             if (mysqli_query($con, $sql_update)) {
                 echo "<script>
                         alert('Cập nhật nhóm người dùng thành công');
-                        window.location.href = 'groups.php';
+                        window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=groups';
                       </script>";
                 exit();
             } else {
@@ -54,9 +54,21 @@ if (isset($_POST['btn_update_group'])) {
     }
 }
 ?>
-<?php include '../../layout/header.php'; ?>
-<div class="py-4 container-fluid">
-    <div class="card shadow-sm" style="max-width: 550px;">
+<?php include __DIR__ . '/../../layout/header.php'; ?>
+<?php include __DIR__ . '/../../layout/sidebar.php'; ?>
+<div class="main-content">
+    <?php include __DIR__ . '/../../layout/topbar.php'; ?>
+    <div class="dashboard-heading">
+        <h2>Cập Nhật Nhóm Người Dùng</h2>
+        <div class="breadcrumb">
+            <span>Trang chủ</span>
+            <span>/</span>
+            <span>Nhóm người dùng</span>
+            <span>/</span>
+            <span>Chỉnh sửa</span>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm" style="max-width: 550px;">
         <div class="card-header bg-white py-3">
             <h5 class="mb-0 fw-bold">CẬP NHẬT NHÓM NGƯỜI DÙNG</h5>
         </div>
@@ -90,10 +102,10 @@ if (isset($_POST['btn_update_group'])) {
                 </div>
                 <div class="d-flex gap-2">
                     <button type="submit" name="btn_update_group" class="btn btn-warning">Cập nhật</button>
-                    <a href="groups.php" class="btn btn-secondary">Quay lại</a>
+                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups" class="btn btn-secondary">Quay lại</a>
                 </div>
             </form>
         </div>
     </div>
 </div>
-<?php include '../../layout/footer.php'; ?>
+<?php include __DIR__ . '/../../layout/footer.php'; ?>

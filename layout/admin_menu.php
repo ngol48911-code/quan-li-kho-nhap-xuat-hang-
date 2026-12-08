@@ -1,6 +1,6 @@
 <ul class="nav flex-column sidebar-menu py-2">
     <li class="nav-item">
-        <a href="index.php" class="nav-link active d-flex align-items-center">
+        <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=dashboard" class="nav-link active d-flex align-items-center">
             <span class="menu-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             </span>
@@ -17,8 +17,8 @@
             <span class="arrow ms-auto">&#9662;</span>
         </a>
         <ul id="menu-nguoi-dung" class="collapse list-unstyled submenu">
-            <li><a href="modules/users/groups.php" class="nav-link">&#8226; Nhóm người dùng</a></li>
-            <li><a href="modules/users/users.php" class="nav-link">&#8226; Danh sách người dùng</a></li>
+            <li><a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups" class="nav-link">&#8226; Nhóm người dùng</a></li>
+            <li><a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=users" class="nav-link">&#8226; Danh sách người dùng</a></li>
         </ul>
     </li>
 
@@ -63,8 +63,8 @@
             <span class="arrow ms-auto">&#9662;</span>
         </a>
         <ul id="menu-ban-hang" class="collapse list-unstyled submenu">
-            <li><a href="index.php?page=sales" class="nav-link">&#8226; Danh sách đơn hàng</a></li>
-            <li><a href="index.php?page=sale_add" class="nav-link">&#8226; Tạo đơn hàng mới</a></li>
+            <li><a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=sales" class="nav-link">&#8226; Danh sách đơn hàng</a></li>
+            <li><a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=sale_add" class="nav-link">&#8226; Tạo đơn hàng mới</a></li>
         </ul>
     </li>
 
