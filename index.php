@@ -1,15 +1,15 @@
-<?php
 
+<?php
 
 include './includes/config.php';
 
 $page = isset($_GET['page']) ? $_GET['page'] : '';
 
-
 switch ($page) {
     case 'dashboard':
         require_once './modules/dashboard/index.php';
         break;
+
     case 'groups':
         require_once './modules/users/groups.php';
         break;
@@ -22,6 +22,7 @@ switch ($page) {
     case 'delete_group':
         require_once './modules/users/delete_group.php';
         break;
+
     case 'users':
         require_once './modules/users/index.php';
         break;
@@ -34,6 +35,7 @@ switch ($page) {
     case 'delete_user':
         require_once './modules/users/delete.php';
         break;
+
     case 'sales':
         require_once './modules/sales/index.php';
         break;
@@ -46,6 +48,21 @@ switch ($page) {
     case 'sale_delete':
         require_once './modules/sales/delete.php';
         break;
+
+    // PRODUCT
+    case 'products':
+        require_once './modules/products/index.php';
+        break;
+    case 'add_product':
+        require_once './modules/products/add.php';
+        break;
+    case 'edit_product':
+        require_once './modules/products/edit.php';
+        break;
+    case 'delete_product':
+        require_once './modules/products/delete.php';
+        break;
+
     default:
         require_once './modules/auth/login.php';
         break;
