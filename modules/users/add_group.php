@@ -38,6 +38,85 @@ if(isset($_POST['btn_add_group'])){
 
 <?php include __DIR__ . '/../../layout/header.php'; ?>
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
+
+<style>
+    .khung-form {
+        max-width: 550px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+    }
+    .khung-form-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .khung-form-header h5 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    .khung-form-body {
+        padding: 20px;
+    }
+    .loi-thong-bao {
+        background-color: #f8d7da;
+        color: #842029;
+        border: 1px solid #f5c2c7;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+    }
+    .nhom-input {
+        margin-bottom: 16px;
+    }
+    .nhom-input label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .o-nhap {
+        width: 100%;
+        padding: 8px 12px;
+        font-size: 15px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        background-color: #ffffff;
+    }
+    .o-nhap:focus {
+        outline: none;
+        border-color: #86b7fe;
+    }
+    .hang-nut {
+        display: flex;
+        gap: 8px;
+    }
+    .nut {
+        display: inline-block;
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .nut-luu {
+        background-color: #0d6efd;
+        color: #ffffff;
+    }
+    .nut-luu:hover {
+        background-color: #0b5ed7;
+    }
+    .nut-quay-lai {
+        background-color: #6c757d;
+        color: #ffffff;
+    }
+    .nut-quay-lai:hover {
+        background-color: #5c636a;
+    }
+</style>
+
 <div class="main-content">
     <?php include __DIR__ . '/../../layout/topbar.php'; ?>
     <div class="dashboard-heading">
@@ -50,47 +129,46 @@ if(isset($_POST['btn_add_group'])){
             <span>Thêm mới</span>
         </div>
     </div>
-    <div class="card border-0 shadow-sm" style="max-width:550px" >
-        <div class="card-header bg-white py-3">
-            <h5 class="mb-0 fw-bold">THÊM NHÓM NGƯỜI DÙNG</h5>
+    <div class="khung-form">
+        <div class="khung-form-header">
+            <h5>THÊM NHÓM NGƯỜI DÙNG</h5>
         </div>
-        <div class="card-body">
+        <div class="khung-form-body">
             <?php
             if($thong_bao !=""){
             ?>
-            <div class="alert-danger alert">
+            <div class="loi-thong-bao">
                 <?php echo $thong_bao;?>
             </div>
             <?php }?>
             <form action="" method="post">
-                <div class="mb-3">
-                    <label for="" class="form-label">Tên nhóm</label>
-                    <input type="text" class="form-control" name="group_name" placeholder="Nhập tên nhóm người " required>
+                <div class="nhom-input">
+                    <label>Tên nhóm</label>
+                    <input type="text" class="o-nhap" name="group_name" placeholder="Nhập tên nhóm..." required>
                 </div>
-                <div class="mb-3">
-                    <label for="" class="form-label">Cấp độ (Level)</label>
-                    <select name="group_level" class="form-select" required>
+                <div class="nhom-input">
+                    <label>Cấp độ (Level)</label>
+                    <select name="group_level" class="o-nhap" required>
                         <option value="1">Cấp 1 (Admin)</option>
                         <option value="2">Cấp 2 (Special / Quản lý)</option>
                         <option value="3" selected>Cấp 3 (User / Nhân viên)</option>
                     </select>
                 </div>
-                <div class="mb-3">
-                    <label for="" class="form-label">Trạng thái</label>
-                    <select name="group_status" class="form-select">
+                <div class="nhom-input">
+                    <label>Trạng thái</label>
+                    <select name="group_status" class="o-nhap">
                         <option value="1">Hoạt động</option>
                         <option value="0">Không hoạt động</option>
                     </select>
                 </div>
-                <div class="d-flex gap-2">
-                    <button class="btn btn-primary" type="submit" name="btn_add_group">
+                <div class="hang-nut">
+                    <button class="nut nut-luu" type="submit" name="btn_add_group">
                         Lưu nhóm
                     </button>
-                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups" class="btn btn-secondary">Quay lại</a>
+                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups" class="nut nut-quay-lai">Quay lại</a>
                 </div>
             </form>
         </div>
-
     </div>
 </div>
 <?php include __DIR__ . '/../../layout/footer.php'; ?>

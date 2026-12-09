@@ -79,6 +79,84 @@ if (isset($_POST['btn_edit_user'])) {
 <?php include __DIR__ . '/../../layout/header.php'; ?>
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
+<style>
+    .khung-form {
+        max-width: 550px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+    }
+    .khung-form-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .khung-form-header h5 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    .khung-form-body {
+        padding: 20px;
+    }
+    .loi-thong-bao {
+        background-color: #f8d7da;
+        color: #842029;
+        border: 1px solid #f5c2c7;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+    }
+    .nhom-input {
+        margin-bottom: 16px;
+    }
+    .nhom-input label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .o-nhap {
+        width: 100%;
+        padding: 8px 12px;
+        font-size: 15px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        background-color: #ffffff;
+    }
+    .o-nhap:focus {
+        outline: none;
+        border-color: #86b7fe;
+    }
+    .hang-nut {
+        display: flex;
+        gap: 8px;
+    }
+    .nut {
+        display: inline-block;
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .nut-cap-nhat {
+        background-color: #ffc107;
+        color: #000000;
+    }
+    .nut-cap-nhat:hover {
+        background-color: #ffca2c;
+    }
+    .nut-quay-lai {
+        background-color: #6c757d;
+        color: #ffffff;
+    }
+    .nut-quay-lai:hover {
+        background-color: #5c636a;
+    }
+</style>
+
 <div class="main-content">
     <?php include __DIR__ . '/../../layout/topbar.php'; ?>
 
@@ -93,35 +171,35 @@ if (isset($_POST['btn_edit_user'])) {
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm" style="max-width: 550px;">
-        <div class="card-header bg-white py-3">
-            <h5 class="mb-0 fw-bold">CẬP NHẬT THÔNG TIN NGƯỜI DÙNG</h5>
+    <div class="khung-form">
+        <div class="khung-form-header">
+            <h5>CẬP NHẬT THÔNG TIN NGƯỜI DÙNG</h5>
         </div>
 
-        <div class="card-body">
+        <div class="khung-form-body">
             <?php if ($thong_bao != "") { ?>
-                <div class="alert alert-danger"><?php echo $thong_bao; ?></div>
+                <div class="loi-thong-bao"><?php echo $thong_bao; ?></div>
             <?php } ?>
 
             <form action="" method="POST">
-                <div class="mb-3">
-                    <label class="form-label">Họ và tên</label>
-                    <input type="text" name="name" class="form-control" value="<?php echo $user['name']; ?>" required>
+                <div class="nhom-input">
+                    <label>Họ và tên</label>
+                    <input type="text" name="name" class="o-nhap" value="<?php echo $user['name']; ?>" required>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Tên đăng nhập</label>
-                    <input type="text" name="username" class="form-control" value="<?php echo $user['username']; ?>" required>
+                <div class="nhom-input">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" name="username" class="o-nhap" value="<?php echo $user['username']; ?>" required>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Mật khẩu mới (để trống nếu không đổi)</label>
-                    <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu mới nếu muốn đổi...">
+                <div class="nhom-input">
+                    <label>Mật khẩu mới (để trống nếu không đổi)</label>
+                    <input type="password" name="password" class="o-nhap" placeholder="Nhập mật khẩu mới nếu muốn đổi...">
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Nhóm quyền</label>
-                    <select name="user_level" class="form-select" required>
+                <div class="nhom-input">
+                    <label>Nhóm quyền</label>
+                    <select name="user_level" class="o-nhap" required>
                         <?php while ($g = mysqli_fetch_assoc($res_groups)) { ?>
                             <option value="<?php echo $g['group_level']; ?>" <?php if ($g['group_level'] == $user['user_level']) echo 'selected'; ?>>
                                 <?php echo $g['group_name']; ?> (Cấp <?php echo $g['group_level']; ?>)
@@ -130,17 +208,17 @@ if (isset($_POST['btn_edit_user'])) {
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Trạng thái</label>
-                    <select name="status" class="form-select">
+                <div class="nhom-input">
+                    <label>Trạng thái</label>
+                    <select name="status" class="o-nhap">
                         <option value="1" <?php if ($user['status'] == 1) echo 'selected'; ?>>Hoạt động</option>
                         <option value="0" <?php if ($user['status'] == 0) echo 'selected'; ?>>Bị khóa</option>
                     </select>
                 </div>
 
-                <div class="d-flex gap-2">
-                    <button type="submit" name="btn_edit_user" class="btn btn-warning">Cập nhật</button>
-                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=users" class="btn btn-secondary">Quay lại</a>
+                <div class="hang-nut">
+                    <button type="submit" name="btn_edit_user" class="nut nut-cap-nhat">Cập nhật</button>
+                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=users" class="nut nut-quay-lai">Quay lại</a>
                 </div>
             </form>
         </div>
