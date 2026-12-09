@@ -5,7 +5,7 @@ include './includes/config.php';
 
 $page = isset($_GET['page']) ? $_GET['page'] : '';
 
-// Điều hướng các trang trong hệ thống.
+
 switch ($page) {
     case 'dashboard':
         require_once './modules/dashboard/index.php';
