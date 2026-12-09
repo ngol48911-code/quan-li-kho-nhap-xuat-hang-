@@ -63,6 +63,27 @@ switch ($page) {
         require_once './modules/products/delete.php';
         break;
 
+    case 'categories':
+        require_once './modules/categories/index.php';
+        break;
+    case 'add_category':
+        require_once './modules/categories/add.php';
+        break;
+    case 'edit_category':
+        require_once './modules/categories/edit.php';
+        break;
+    case 'delete_category':
+        require_once './modules/categories/delete.php';
+        break;
+
+    // PROFILE
+    case 'profile':
+        require_once './modules/users/profile.php';
+        break;
+    case 'account':
+        require_once './modules/users/account.php';
+        break;
+
     default:
         require_once './modules/auth/login.php';
         break;

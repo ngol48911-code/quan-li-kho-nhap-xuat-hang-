@@ -29,7 +29,7 @@
                 </li>
 
                 <li>
-                    <a class="dropdown-item" href="index.php?page=settings">
+                    <a class="dropdown-item" href="index.php?page=account">
                         ⚙️ Settings
                     </a>
                 </li>

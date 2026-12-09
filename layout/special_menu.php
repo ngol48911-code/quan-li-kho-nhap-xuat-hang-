@@ -13,7 +13,7 @@ $url = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
     </li>
 
     <li class="nav-item">
-        <a href="/quan-li-kho-nhap-xuat-hang-/modules/categories/index.php" class="nav-link d-flex align-items-center <?php if (strpos($url, 'modules/categories') !== false) echo 'active'; ?>">
+        <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=categories" class="nav-link d-flex align-items-center <?php if (in_array($page, ['categories', 'add_category', 'edit_category'])) echo 'active'; ?>">
             <span class="menu-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
             </span>
