@@ -1,7 +1,7 @@
 <?php
-include '../../includes/load.php';
+require_once(__DIR__ . '/../../includes/load.php');
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../../index.php");
+    header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
 }
 $thong_bao="";
@@ -23,7 +23,7 @@ if(isset($_POST['btn_add_group'])){
             if(mysqli_query($con, $sql_insert)){
                 echo "<script>
                 alert('Thêm nhóm người dùng thành công!');
-                window.location.href = 'groups.php';
+                window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=groups';
                 </script>";
                   exit();
             }else{
@@ -35,9 +35,22 @@ if(isset($_POST['btn_add_group'])){
 
 }
 ?>
-<?php include '../../layout/header.php';?>
-<div class="py-4 container-fluid">
-    <div class="card shadow-sm" style="max-width:550px" >
+
+<?php include __DIR__ . '/../../layout/header.php'; ?>
+<?php include __DIR__ . '/../../layout/sidebar.php'; ?>
+<div class="main-content">
+    <?php include __DIR__ . '/../../layout/topbar.php'; ?>
+    <div class="dashboard-heading">
+        <h2>Thêm Nhóm Người Dùng</h2>
+        <div class="breadcrumb">
+            <span>Trang chủ</span>
+            <span>/</span>
+            <span>Nhóm người dùng</span>
+            <span>/</span>
+            <span>Thêm mới</span>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm" style="max-width:550px" >
         <div class="card-header bg-white py-3">
             <h5 class="mb-0 fw-bold">THÊM NHÓM NGƯỜI DÙNG</h5>
         </div>
@@ -73,11 +86,11 @@ if(isset($_POST['btn_add_group'])){
                     <button class="btn btn-primary" type="submit" name="btn_add_group">
                         Lưu nhóm
                     </button>
-                    <a href="groups.php" class="btn btn-secondary">Quay lại</a>
+                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups" class="btn btn-secondary">Quay lại</a>
                 </div>
             </form>
         </div>
 
     </div>
 </div>
-<?php include '../../layout/footer.php'; ?>
+<?php include __DIR__ . '/../../layout/footer.php'; ?>
