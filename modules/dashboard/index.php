@@ -1,8 +1,10 @@
 
 <?php
 require_once(__DIR__ . '/../../includes/load.php');
-page_require_level(1);
-
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit();
+}
 // Số người dùng
 ?>
 
