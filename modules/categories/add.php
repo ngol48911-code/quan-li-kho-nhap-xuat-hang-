@@ -6,39 +6,21 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+//INSERT VÀO CSDL
+//Bước 1: Kết nối đã có sẵn ($con trong load.php)
 $thong_bao = "";
-
-if (isset($_POST['btn_add_category'])) {
+if(isset($_POST['insert']) && isset($_POST['name'])){
     $name = trim($_POST['name']);
-
-    if ($name == "") {
-        $thong_bao = "Vui lòng nhập tên danh mục!";
-    } else {
-        $stmt = mysqli_prepare($con, "SELECT id FROM categories WHERE name = ?");
-        mysqli_stmt_bind_param($stmt, "s", $name);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_store_result($stmt);
-        $da_ton_tai = mysqli_stmt_num_rows($stmt) > 0;
-        mysqli_stmt_close($stmt);
-
-        if ($da_ton_tai) {
-            $thong_bao = "Tên danh mục này đã tồn tại!";
-        } else {
-            $stmt = mysqli_prepare($con, "INSERT INTO categories (name) VALUES (?)");
-            mysqli_stmt_bind_param($stmt, "s", $name);
-
-            if (mysqli_stmt_execute($stmt)) {
-                echo "<script>
-                        alert('Thêm danh mục thành công!');
-                        window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories';
-                      </script>";
-                exit();
-            } else {
-                $thong_bao = "Lỗi khi thêm: " . mysqli_error($con);
-            }
-        }
+    //Bước 2: Tạo truy vấn và thực hiện truy vấn
+    $sql2 = "INSERT INTO categories(name) VALUES ('$name')";
+    //echo $sql2;
+    if(mysqli_query($con,$sql2)){
+        //Bước 3: Xử lý kết quả trả về
+        $thong_bao = "Thêm thành công";
     }
 }
+//Bước 4: Xoá các biến có liên quan
+unset($sql2);
 ?>
 
 <?php include __DIR__ . '/../../layout/header.php'; ?>
@@ -63,9 +45,9 @@ if (isset($_POST['btn_add_category'])) {
     .khung-form-body {
         padding: 20px;
     }
-    .loi-thong-bao {
-        background-color: #f8d7da;
-        color: #842029;
+    .thong-bao {
+        background-color: #d1e7dd;
+        color: #0f5132;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;
@@ -94,7 +76,7 @@ if (isset($_POST['btn_add_category'])) {
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-luu     { background-color: #0d6efd; color: #ffffff; }
+    .nut-luu      { background-color: #0d6efd; color: #ffffff; }
     .nut-quay-lai { background-color: #6c757d; color: #ffffff; }
 </style>
 
@@ -118,18 +100,14 @@ if (isset($_POST['btn_add_category'])) {
         </div>
 
         <div class="khung-form-body">
-            <?php if ($thong_bao != "") { ?>
-                <div class="loi-thong-bao"><?php echo htmlspecialchars($thong_bao); ?></div>
-            <?php } ?>
+            <?php if ($thong_bao != "") { echo "<div class = 'thong-bao'>$thong_bao</div>"; } ?>
 
-            <form action="" method="POST">
-                <div class="nhom-input">
+            <form action = '' method = 'POST'>
+                <div class = 'nhom-input'>
                     <label>Tên danh mục</label>
-                    <input type="text" name="name" class="o-nhap" maxlength="100"
-                           value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>" required>
+                    <input type = text value = '' name = 'name' class = 'o-nhap' required>
                 </div>
-
-                <button type="submit" name="btn_add_category" class="nut nut-luu">Lưu danh mục</button>
+                <input type = submit value = 'Tạo mới danh mục' name = 'insert' class = 'nut nut-luu'>
                 <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=categories" class="nut nut-quay-lai">Quay lại</a>
             </form>
         </div>

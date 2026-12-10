@@ -6,55 +6,44 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$id = (int)$_SESSION['user_id'];
+//Bước 1: Lấy id người dùng đang đăng nhập ($con đã được tạo trong load.php)
+$id = $_SESSION['user_id'];
 $url_profile = '/quan-li-kho-nhap-xuat-hang-/index.php?page=profile';
+$loi_thong_tin = "";
+$loi_mat_khau = "";
 
-// Lấy thông tin người dùng hiện tại
-$stmt_find = mysqli_prepare($con, "SELECT * FROM users WHERE id = ?");
-mysqli_stmt_bind_param($stmt_find, "i", $id);
-mysqli_stmt_execute($stmt_find);
-$user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_find));
-mysqli_stmt_close($stmt_find);
-
+//Lấy thông tin hiện tại
+$sql = "SELECT * FROM users WHERE id = '$id'";
+$result = mysqli_query($con,$sql);
+$user = mysqli_fetch_array($result);
 if (!$user) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/modules/auth/logout.php");
     exit();
 }
 
-$loi_thong_tin = "";
-$loi_mat_khau = "";
-
-//CẬP NHẬT THÔNG TIN CÁ NHÂN
-if (isset($_POST['btn_update_profile'])) {
-    $name     = trim($_POST['name']);
+//UPDATE THÔNG TIN CÁ NHÂN
+if(isset($_POST['btn_update_profile'])){
+    $name = trim($_POST['name']);
     $username = trim($_POST['username']);
-
     // giữ lại giá trị vừa nhập nếu có lỗi
     $user['name'] = $name;
     $user['username'] = $username;
 
-    if ($name == "" || $username == "") {
+    if($name == "" || $username == ""){
         $loi_thong_tin = "Vui lòng nhập đầy đủ họ tên và tên đăng nhập!";
-    } elseif (mb_strlen($name) > 60 || mb_strlen($username) > 50) {
-        $loi_thong_tin = "Họ tên tối đa 60 ký tự, tên đăng nhập tối đa 50 ký tự!";
-    } else {
-        // Kiểm tra trùng tên đăng nhập với người khác
-        $stmt_check = mysqli_prepare($con, "SELECT id FROM users WHERE username = ? AND id != ?");
-        mysqli_stmt_bind_param($stmt_check, "si", $username, $id);
-        mysqli_stmt_execute($stmt_check);
-        mysqli_stmt_store_result($stmt_check);
-        $da_ton_tai = mysqli_stmt_num_rows($stmt_check) > 0;
-        mysqli_stmt_close($stmt_check);
+    }else{
+        //Bước 2: Kiểm tra trùng tên đăng nhập với người khác
+        $sql_check = "SELECT id FROM users WHERE username = '$username' AND id != '$id'";
+        $result_check = mysqli_query($con,$sql_check);
 
-        if ($da_ton_tai) {
+        if(mysqli_num_rows($result_check) > 0){
             $loi_thong_tin = "Tên đăng nhập này đã thuộc về người dùng khác!";
-        } else {
-            $stmt = mysqli_prepare($con, "UPDATE users SET name = ?, username = ? WHERE id = ?");
-            mysqli_stmt_bind_param($stmt, "ssi", $name, $username, $id);
-
-            if (mysqli_stmt_execute($stmt)) {
-                mysqli_stmt_close($stmt);
-                // Cập nhật lại session để topbar hiển thị tên mới
+        }else{
+            //Bước 3: Tạo truy vấn và thực hiện truy vấn
+            $sql2 = "UPDATE users SET name = '$name', username = '$username' WHERE id = '$id'";
+            //echo $sql2;
+            if(mysqli_query($con,$sql2)){
+                //Cập nhật lại session để topbar hiển thị tên mới
                 $_SESSION['name'] = $name;
                 $_SESSION['username'] = $username;
                 echo "<script>
@@ -62,47 +51,43 @@ if (isset($_POST['btn_update_profile'])) {
                         window.location.href = '$url_profile';
                       </script>";
                 exit();
-            } else {
+            }else{
                 $loi_thong_tin = "Lỗi cập nhật: " . mysqli_error($con);
             }
-            mysqli_stmt_close($stmt);
         }
     }
 }
 
 //ĐỔI MẬT KHẨU
-if (isset($_POST['btn_change_password'])) {
-    $mat_khau_cu   = $_POST['old_password'];
-    $mat_khau_moi  = $_POST['new_password'];
-    $nhap_lai      = $_POST['confirm_password'];
+if(isset($_POST['btn_change_password'])){
+    $mat_khau_cu = $_POST['old_password'];
+    $mat_khau_moi = $_POST['new_password'];
+    $nhap_lai = $_POST['confirm_password'];
 
-    if ($mat_khau_cu == "" || $mat_khau_moi == "" || $nhap_lai == "") {
-        $loi_mat_khau = "Vui lòng nhập đầy đủ các ô mật khẩu!";
-    } elseif ($mat_khau_cu !== $user['password']) {
+    if($mat_khau_cu !== $user['password']){
         $loi_mat_khau = "Mật khẩu hiện tại không đúng!";
-    } elseif (strlen($mat_khau_moi) < 6) {
+    }elseif(strlen($mat_khau_moi) < 6){
         $loi_mat_khau = "Mật khẩu mới phải có ít nhất 6 ký tự!";
-    } elseif ($mat_khau_moi !== $nhap_lai) {
+    }elseif($mat_khau_moi !== $nhap_lai){
         $loi_mat_khau = "Mật khẩu nhập lại không khớp!";
-    } elseif ($mat_khau_moi === $mat_khau_cu) {
+    }elseif($mat_khau_moi === $mat_khau_cu){
         $loi_mat_khau = "Mật khẩu mới phải khác mật khẩu hiện tại!";
-    } else {
-        $stmt = mysqli_prepare($con, "UPDATE users SET password = ? WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "si", $mat_khau_moi, $id);
-
-        if (mysqli_stmt_execute($stmt)) {
-            mysqli_stmt_close($stmt);
+    }else{
+        $sql3 = "UPDATE users SET password = '$mat_khau_moi' WHERE id = '$id'";
+        //echo $sql3;
+        if(mysqli_query($con,$sql3)){
             echo "<script>
                     alert('Đổi mật khẩu thành công!');
                     window.location.href = '$url_profile';
                   </script>";
             exit();
-        } else {
+        }else{
             $loi_mat_khau = "Lỗi đổi mật khẩu: " . mysqli_error($con);
         }
-        mysqli_stmt_close($stmt);
     }
 }
+//Bước 4: Xoá các biến có liên quan
+unset($sql, $sql2, $sql3, $sql_check);
 ?>
 
 <?php include __DIR__ . '/../../layout/header.php'; ?>
@@ -132,7 +117,6 @@ if (isset($_POST['btn_change_password'])) {
     .loi-thong-bao {
         background-color: #f8d7da;
         color: #842029;
-        border: 1px solid #f5c2c7;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;
@@ -143,8 +127,6 @@ if (isset($_POST['btn_change_password'])) {
     .nhom-input label {
         display: block;
         margin-bottom: 6px;
-        font-size: 14px;
-        font-weight: 500;
     }
     .o-nhap {
         width: 100%;
@@ -153,15 +135,6 @@ if (isset($_POST['btn_change_password'])) {
         font-size: 15px;
         border: 1px solid #ced4da;
         border-radius: 6px;
-        background-color: #ffffff;
-    }
-    .o-nhap:focus {
-        outline: none;
-        border-color: #86b7fe;
-    }
-    .hang-nut {
-        display: flex;
-        gap: 8px;
     }
     .nut {
         display: inline-block;
@@ -172,27 +145,9 @@ if (isset($_POST['btn_change_password'])) {
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-cap-nhat {
-        background-color: #ffc107;
-        color: #000000;
-    }
-    .nut-cap-nhat:hover {
-        background-color: #ffca2c;
-    }
-    .nut-doi-mat-khau {
-        background-color: #0d6efd;
-        color: #ffffff;
-    }
-    .nut-doi-mat-khau:hover {
-        background-color: #0b5ed7;
-    }
-    .nut-quay-lai {
-        background-color: #6c757d;
-        color: #ffffff;
-    }
-    .nut-quay-lai:hover {
-        background-color: #5c636a;
-    }
+    .nut-cap-nhat     { background-color: #ffc107; color: #000000; }
+    .nut-doi-mat-khau { background-color: #0d6efd; color: #ffffff; }
+    .nut-quay-lai     { background-color: #6c757d; color: #ffffff; }
 </style>
 
 <div class="main-content">
@@ -216,28 +171,24 @@ if (isset($_POST['btn_change_password'])) {
         </div>
 
         <div class="khung-form-body">
-            <?php if ($loi_thong_tin != "") { ?>
-                <div class="loi-thong-bao"><?php echo htmlspecialchars($loi_thong_tin); ?></div>
-            <?php } ?>
-
-            <form action="" method="POST">
-                <div class="nhom-input">
+            <?php
+            if($loi_thong_tin != ""){
+                echo "<div class = 'loi-thong-bao'>" . htmlspecialchars($loi_thong_tin) . "</div>";
+            }
+            echo "
+            <form action = '' method = 'POST'>
+                <div class = 'nhom-input'>
                     <label>Họ và tên</label>
-                    <input type="text" name="name" class="o-nhap" maxlength="60"
-                           value="<?php echo htmlspecialchars($user['name']); ?>" required>
+                    <input type = text value = '" . htmlspecialchars($user['name']) . "' name = 'name' class = 'o-nhap' maxlength = '60' required>
                 </div>
-
-                <div class="nhom-input">
+                <div class = 'nhom-input'>
                     <label>Tên đăng nhập</label>
-                    <input type="text" name="username" class="o-nhap" maxlength="50"
-                           value="<?php echo htmlspecialchars($user['username']); ?>" required>
+                    <input type = text value = '" . htmlspecialchars($user['username']) . "' name = 'username' class = 'o-nhap' maxlength = '50' required>
                 </div>
-
-                <div class="hang-nut">
-                    <button type="submit" name="btn_update_profile" class="nut nut-cap-nhat">Cập nhật thông tin</button>
-                    <a href="<?php echo $url_profile; ?>" class="nut nut-quay-lai">Quay lại</a>
-                </div>
-            </form>
+                <input type = submit value = 'Cập nhật thông tin' name = 'btn_update_profile' class = 'nut nut-cap-nhat'>
+                <a href = '$url_profile' class = 'nut nut-quay-lai'>Quay lại</a>
+            </form>";
+            ?>
         </div>
     </div>
 
@@ -248,31 +199,28 @@ if (isset($_POST['btn_change_password'])) {
         </div>
 
         <div class="khung-form-body">
-            <?php if ($loi_mat_khau != "") { ?>
-                <div class="loi-thong-bao"><?php echo htmlspecialchars($loi_mat_khau); ?></div>
-            <?php } ?>
-
-            <form action="" method="POST">
-                <div class="nhom-input">
+            <?php
+            if($loi_mat_khau != ""){
+                echo "<div class = 'loi-thong-bao'>" . htmlspecialchars($loi_mat_khau) . "</div>";
+            }
+            echo "
+            <form action = '' method = 'POST'>
+                <div class = 'nhom-input'>
                     <label>Mật khẩu hiện tại</label>
-                    <input type="password" name="old_password" class="o-nhap" required>
+                    <input type = password name = 'old_password' class = 'o-nhap' required>
                 </div>
-
-                <div class="nhom-input">
+                <div class = 'nhom-input'>
                     <label>Mật khẩu mới (tối thiểu 6 ký tự)</label>
-                    <input type="password" name="new_password" class="o-nhap" required>
+                    <input type = password name = 'new_password' class = 'o-nhap' required>
                 </div>
-
-                <div class="nhom-input">
+                <div class = 'nhom-input'>
                     <label>Nhập lại mật khẩu mới</label>
-                    <input type="password" name="confirm_password" class="o-nhap" required>
+                    <input type = password name = 'confirm_password' class = 'o-nhap' required>
                 </div>
-
-                <div class="hang-nut">
-                    <button type="submit" name="btn_change_password" class="nut nut-doi-mat-khau">Đổi mật khẩu</button>
-                    <a href="<?php echo $url_profile; ?>" class="nut nut-quay-lai">Quay lại</a>
-                </div>
-            </form>
+                <input type = submit value = 'Đổi mật khẩu' name = 'btn_change_password' class = 'nut nut-doi-mat-khau'>
+                <a href = '$url_profile' class = 'nut nut-quay-lai'>Quay lại</a>
+            </form>";
+            ?>
         </div>
     </div>
 </div>

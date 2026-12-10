@@ -6,56 +6,28 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-
-$stmt = mysqli_prepare($con, "SELECT * FROM categories WHERE id = ?");
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
-$category = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-mysqli_stmt_close($stmt);
-
-if (!$category) {
-    echo "<script>
-            alert('Không tìm thấy danh mục!');
-            window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories';
-          </script>";
-    exit();
-}
-
+//UPDATE CSDL
+//Bước 1: Lấy id danh mục cần sửa
+$id = isset($_GET['id']) ? $_GET['id'] : 0;
 $thong_bao = "";
 
-if (isset($_POST['btn_edit_category'])) {
+if(isset($_POST['updated'])){
     $name = trim($_POST['name']);
-    $category['name'] = $name;
-
-    if ($name == "") {
-        $thong_bao = "Vui lòng nhập tên danh mục!";
-    } else {
-        $stmt = mysqli_prepare($con, "SELECT id FROM categories WHERE name = ? AND id != ?");
-        mysqli_stmt_bind_param($stmt, "si", $name, $id);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_store_result($stmt);
-        $da_ton_tai = mysqli_stmt_num_rows($stmt) > 0;
-        mysqli_stmt_close($stmt);
-
-        if ($da_ton_tai) {
-            $thong_bao = "Tên danh mục này đã tồn tại!";
-        } else {
-            $stmt = mysqli_prepare($con, "UPDATE categories SET name = ? WHERE id = ?");
-            mysqli_stmt_bind_param($stmt, "si", $name, $id);
-
-            if (mysqli_stmt_execute($stmt)) {
-                echo "<script>
-                        alert('Cập nhật danh mục thành công!');
-                        window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories';
-                      </script>";
-                exit();
-            } else {
-                $thong_bao = "Lỗi cập nhật: " . mysqli_error($con);
-            }
-        }
+    //Bước 2: Tạo truy vấn và thực hiện truy vấn
+    $sql2 = "UPDATE categories SET name = '$name' WHERE id = '$id'";
+    //echo $sql2;
+    if(mysqli_query($con,$sql2)){
+        //Bước 3: Xử lý kết quả trả về
+        $thong_bao = "Update thành công";
     }
 }
+
+//Lấy dữ liệu hiện tại để đổ vào form
+$sql = "SELECT * FROM categories WHERE id = '$id'";
+$result = mysqli_query($con,$sql);
+$row = mysqli_fetch_array($result);
+//Bước 4: Xoá các biến có liên quan
+unset($sql, $sql2);
 ?>
 
 <?php include __DIR__ . '/../../layout/header.php'; ?>
@@ -80,9 +52,9 @@ if (isset($_POST['btn_edit_category'])) {
     .khung-form-body {
         padding: 20px;
     }
-    .loi-thong-bao {
-        background-color: #f8d7da;
-        color: #842029;
+    .thong-bao {
+        background-color: #d1e7dd;
+        color: #0f5132;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;
@@ -135,20 +107,28 @@ if (isset($_POST['btn_edit_category'])) {
         </div>
 
         <div class="khung-form-body">
-            <?php if ($thong_bao != "") { ?>
-                <div class="loi-thong-bao"><?php echo htmlspecialchars($thong_bao); ?></div>
-            <?php } ?>
+            <?php
+            if ($thong_bao != "") { echo "<div class = 'thong-bao'>$thong_bao</div>"; }
 
-            <form action="" method="POST">
-                <div class="nhom-input">
-                    <label>Tên danh mục</label>
-                    <input type="text" name="name" class="o-nhap" maxlength="100"
-                           value="<?php echo htmlspecialchars($category['name']); ?>" required>
-                </div>
-
-                <button type="submit" name="btn_edit_category" class="nut nut-cap-nhat">Cập nhật</button>
-                <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=categories" class="nut nut-quay-lai">Quay lại</a>
-            </form>
+            if($row){
+                echo "
+                <form action = '' method = 'POST'>
+                    <div class = 'nhom-input'>
+                        <label>ID</label>
+                        <input type = text value = '{$row['id']}' readonly name = 'id' class = 'o-nhap'>
+                    </div>
+                    <div class = 'nhom-input'>
+                        <label>Tên danh mục</label>
+                        <input type = text value = '{$row['name']}' name = 'name' class = 'o-nhap' required>
+                    </div>
+                    <input type = submit value = 'Sửa' name = 'updated' class = 'nut nut-cap-nhat'>
+                    <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories' class = 'nut nut-quay-lai'>Quay lại</a>
+                </form>";
+            }else{
+                echo "<p>Không tìm thấy danh mục!</p>
+                      <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories' class = 'nut nut-quay-lai'>Quay lại</a>";
+            }
+            ?>
         </div>
     </div>
 </div>

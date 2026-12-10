@@ -6,8 +6,16 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$sql = "SELECT * FROM categories ORDER BY id ASC";
-$result = mysqli_query($con, $sql);
+//SELECT (READ)
+//Bước 1: Lấy chuỗi tìm kiếm ($con đã được tạo trong load.php)
+if(isset($_GET['q'])){
+    $q = trim($_GET['q']);
+}else{
+    $q = "";
+}
+//Bước 2: Tạo truy vấn và thực hiện truy vấn
+$sql = "SELECT * FROM categories WHERE name LIKE '%$q%' ORDER BY id ASC";
+$result = mysqli_query($con,$sql);
 ?>
 
 <?php include __DIR__ . '/../../layout/header.php'; ?>
@@ -31,6 +39,16 @@ $result = mysqli_query($con, $sql);
         font-size: 18px;
         font-weight: 700;
     }
+    .khung-tim-kiem {
+        padding: 12px 20px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .o-nhap {
+        padding: 6px 12px;
+        font-size: 14px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+    }
     .bang-du-lieu {
         width: 100%;
         border-collapse: collapse;
@@ -51,10 +69,13 @@ $result = mysqli_query($con, $sql);
         display: inline-block;
         padding: 5px 10px;
         font-size: 13px;
+        border: none;
         border-radius: 5px;
         text-decoration: none;
+        cursor: pointer;
     }
     .nut-them { background-color: #0d6efd; color: #ffffff; }
+    .nut-tim  { background-color: #6c757d; color: #ffffff; }
     .nut-sua  { background-color: #ffc107; color: #000000; }
     .nut-xoa  { background-color: #dc3545; color: #ffffff; }
 </style>
@@ -77,40 +98,41 @@ $result = mysqli_query($con, $sql);
             <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=add_category" class="nut nut-them">+ Thêm danh mục</a>
         </div>
 
-        <table class="bang-du-lieu">
-            <thead>
-                <tr>
-                    <th style="width: 60px;">#</th>
-                    <th>Tên danh mục</th>
-                    <th style="width: 160px;">Hành động</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php
-                $stt = 1;
-                if ($result && mysqli_num_rows($result) > 0) {
-                    while ($row = mysqli_fetch_assoc($result)) {
-                ?>
-                        <tr>
-                            <td class="can-giua"><?php echo $stt++; ?></td>
-                            <td><?php echo htmlspecialchars($row['name']); ?></td>
-                            <td class="can-giua">
-                                <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_category&id=<?php echo $row['id']; ?>" class="nut nut-sua">Sửa</a>
-                                <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=delete_category&id=<?php echo $row['id']; ?>"
-                                   class="nut nut-xoa"
-                                   onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');">Xóa</a>
-                            </td>
-                        </tr>
-                <?php
-                    }
-                } else {
-                ?>
-                    <tr>
-                        <td colspan="3" class="can-giua">Chưa có danh mục nào.</td>
-                    </tr>
-                <?php } ?>
-            </tbody>
-        </table>
+        <div class="khung-tim-kiem">
+            <form action = '/quan-li-kho-nhap-xuat-hang-/index.php' method = 'GET'>
+                <input type = 'hidden' name = 'page' value = 'categories'>
+                Tìm kiếm: <input type = text name = 'q' class = 'o-nhap' value = '<?php echo htmlspecialchars($_GET['q'] ?? ''); ?>'>
+                <input type = submit value = 'Tìm' class = 'nut nut-tim'>
+            </form>
+        </div>
+
+        <?php
+        //Bước 3: Xử lý kết quả trả về
+        echo "<table class = 'bang-du-lieu'>
+              <thead>
+              <tr><th style = 'width: 60px;'>#</th><th>Tên danh mục</th><th style = 'width: 160px;'>Tùy chỉnh</th></tr>
+              </thead>
+              <tbody>";
+        $i = 1;
+        if(mysqli_num_rows($result) > 0){
+            while($row = mysqli_fetch_array($result)){
+                echo "<tr>
+                      <td class = 'can-giua'>$i</td>
+                      <td>{$row['name']}</td>
+                      <td class = 'can-giua'>
+                          <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_category&id={$row['id']}' class = 'nut nut-sua'>Sửa</a>
+                          <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=delete_category&id={$row['id']}' class = 'nut nut-xoa' onclick = \"return confirm('Bạn có chắc chắn muốn xoá không?');\">Xoá</a>
+                      </td>
+                      </tr>";
+                $i++;
+            }
+        }else{
+            echo "<tr><td colspan = '3' class = 'can-giua'>Chưa có danh mục nào.</td></tr>";
+        }
+        echo "</tbody></table>";
+        //Bước 4: Xoá các biến có liên quan
+        unset($sql, $i);
+        ?>
     </div>
 </div>
 

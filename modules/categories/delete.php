@@ -6,12 +6,12 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-
-$stmt = mysqli_prepare($con, "DELETE FROM categories WHERE id = ?");
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
-mysqli_stmt_close($stmt);
+//XOÁ BẢN GHI
+$id = isset($_GET['id']) ? $_GET['id'] : 0;
+$sql3 = "DELETE FROM categories WHERE id = '$id'";
+//echo $sql3;
+mysqli_query($con,$sql3);
+unset($sql3);
 
 header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=categories");
 exit();
