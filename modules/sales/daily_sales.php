@@ -1,0 +1,63 @@
+<?php
+require_once(__DIR__ . '/../../includes/load.php');
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../../index.php");
+    exit();
+}
+
+$sql = "SELECT date, SUM(qty * price) AS total
+        FROM sales
+        GROUP BY date
+        ORDER BY date DESC";
+$result = mysqli_query($con, $sql);
+?>
+
+<?php include_once(__DIR__ . '/../../layout/header.php'); ?>
+<?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
+
+<style>
+    .khung{
+        padding: 25px;
+        border: 1px solid #dddddd;
+        border-radius: 8px;
+        background-color: white;
+        box-shadow: 0 2px 5px #dddddd;
+    }
+    .bang{
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .cot{
+        padding: 10px;
+        border: 1px solid #cccccc;
+        text-align: left;
+    }
+    .tieude{
+        background-color: #f2f2f2;
+    }
+</style>
+
+<div class="main-content">
+    <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
+
+    <div class="dashboard-heading">
+        <h2>Doanh Số Hàng Ngày</h2>
+    </div>
+
+    <div class="khung">
+    <table class="bang">
+        <tr>
+            <th class="cot tieude">Ngày bán</th>
+            <th class="cot tieude">Tổng doanh số</th>
+        </tr>
+        <?php while ($row = mysqli_fetch_array($result)) { ?>
+            <tr>
+                <td class="cot"><?php echo $row['date']; ?></td>
+                <td class="cot"><?php echo number_format($row['total']); ?> đ</td>
+            </tr>
+        <?php } ?>
+    </table>
+    </div>
+</div>
+
+<?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
