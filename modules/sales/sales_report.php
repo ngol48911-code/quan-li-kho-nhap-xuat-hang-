@@ -64,20 +64,35 @@ $total = 0;
         border: 1px solid #cccccc;
         text-align: left;
     }
-    .tieude{
+    .dau{
         background-color: #f2f2f2;
     }
     .tong{
         margin-top: 15px;
         font-weight: bold;
     }
+    .tieude{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #cccccc;
+    }
+    .duongdan{
+        color: #6c757d;
+    }
 </style>
 
 <div class="main-content">
     <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
 
-    <div class="dashboard-heading">
+    <div class="tieude">
         <h2>Doanh Số Theo Ngày</h2>
+        <div class="duongdan">
+            <span>Trang chủ</span>
+            <span>/</span>
+            <span>Doanh Số Theo Ngày</span>
+        </div>
     </div>
 
     <div class="khung">
@@ -89,11 +104,11 @@ $total = 0;
 
     <table class="bang">
         <tr>
-            <th class="cot tieude">Mã đơn</th>
-            <th class="cot tieude">Sản phẩm</th>
-            <th class="cot tieude">Số lượng</th>
-            <th class="cot tieude">Đơn giá</th>
-            <th class="cot tieude">Thành tiền</th>
+            <th class="cot dau">Mã đơn</th>
+            <th class="cot dau">Sản phẩm</th>
+            <th class="cot dau">Số lượng</th>
+            <th class="cot dau">Đơn giá</th>
+            <th class="cot dau">Thành tiền</th>
         </tr>
         <?php while ($row = mysqli_fetch_array($result)) { ?>
             <?php $money = $row['qty'] * $row['price']; $total = $total + $money; ?>

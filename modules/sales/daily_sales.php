@@ -32,23 +32,38 @@ $result = mysqli_query($con, $sql);
         border: 1px solid #cccccc;
         text-align: left;
     }
-    .tieude{
+    .dau{
         background-color: #f2f2f2;
+    }
+    .tieude{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #cccccc;
+    }
+    .duongdan{
+        color: #6c757d;
     }
 </style>
 
 <div class="main-content">
     <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
 
-    <div class="dashboard-heading">
+    <div class="tieude">
         <h2>Doanh Số Hàng Ngày</h2>
+        <div class="duongdan">
+            <span>Trang chủ</span>
+            <span>/</span>
+            <span>Doanh Số Hàng Ngày</span>
+        </div>
     </div>
 
     <div class="khung">
     <table class="bang">
         <tr>
-            <th class="cot tieude">Ngày bán</th>
-            <th class="cot tieude">Tổng doanh số</th>
+            <th class="cot dau">Ngày bán</th>
+            <th class="cot dau">Tổng doanh số</th>
         </tr>
         <?php while ($row = mysqli_fetch_array($result)) { ?>
             <tr>

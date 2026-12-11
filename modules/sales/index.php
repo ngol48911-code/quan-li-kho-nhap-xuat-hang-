@@ -11,6 +11,18 @@
             margin-bottom: 20px;
         }
 
+        .tieude{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .duongdan{
+            color: #6c757d;
+        }
+
         .bang-don-hang{
             width: 100%;
             margin-top: 20px;
@@ -75,9 +87,9 @@
         <!-- TOPBAR -->
         <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
         <!-- PAGE TITLE -->
-        <div class="dashboard-heading">
+        <div class="tieude">
             <h2>Danh Sách Đơn Hàng</h2>
-            <div class="breadcrumb">
+            <div class="duongdan">
                 <span>Trang chủ</span>
                 <span>/</span>
                 <span>Danh Sách Đơn Hàng</span>

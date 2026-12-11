@@ -100,6 +100,18 @@ $sale = mysqli_fetch_array($result);
             background-color: #6c757d;
         }
 
+        .tieude{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .duongdan{
+            color: #6c757d;
+        }
+
     </style>
 </head>
 <body>
@@ -109,9 +121,9 @@ $sale = mysqli_fetch_array($result);
     <div class="main-content">
         <header>
             <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
-            <div class="dashboard-heading">
+            <div class="tieude">
                 <h2>Cập Nhật Đơn Bán Hàng</h2>
-                <div class="breadcrumb">
+                <div class="duongdan">
                     <span>Trang chủ</span>
                     <span>/</span>
                     <span>Cập Nhật Đơn Bán Hàng</span>

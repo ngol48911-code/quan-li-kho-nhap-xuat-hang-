@@ -89,6 +89,18 @@ if (!empty($_POST['product_id']) &&
             background-color: #6c757d;
         }
 
+        .tieude{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .duongdan{
+            color: #6c757d;
+        }
+
     </style>
 </head>
 <body>
@@ -98,9 +110,9 @@ if (!empty($_POST['product_id']) &&
     <div class="main-content">
         <header>
             <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
-            <div class="dashboard-heading">
+            <div class="tieude">
                 <h2>Thêm Đơn Bán Hàng</h2>
-                <div class="breadcrumb">
+                <div class="duongdan">
                 <span>Trang chủ</span>
                 <span>/</span>
                 <span>Thêm Đơn Bán Hàng</span>
@@ -147,7 +159,6 @@ if (!empty($_POST['product_id']) &&
 
                         <div class="form_sumit">
                             <input type="submit" value="Thêm đơn hàng" class="nut luu">
-                            <a href="index.php?page=sales" class="nut quaylai">Quay lại</a>
                         </div>
                     </form>
                 </div>
