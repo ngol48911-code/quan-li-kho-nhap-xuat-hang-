@@ -1,117 +1,161 @@
 <?php
 require_once(__DIR__ . '/../../includes/load.php');
-page_require_level(1);
-
-$error = '';
-$product_id = '';
-$qty = 1;
-$price = '';
-$customer = '';
-$date = date('Y-m-d');
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $product_id = isset($_POST['product_id']) ? (int) $_POST['product_id'] : 0;
-    $qty = isset($_POST['qty']) ? (int) $_POST['qty'] : 0;
-    $price = isset($_POST['price']) ? trim($_POST['price']) : '';
-    $customer = isset($_POST['customer']) ? trim($_POST['customer']) : '';
-    $date = isset($_POST['date']) ? trim($_POST['date']) : '';
-
-    // Kiểm tra dữ liệu trước khi thêm.
-    $valid_date = DateTime::createFromFormat('Y-m-d', $date);
-    $product_check = mysqli_prepare($con, "SELECT id FROM products WHERE id = ?");
-    mysqli_stmt_bind_param($product_check, 'i', $product_id);
-    mysqli_stmt_execute($product_check);
-    mysqli_stmt_store_result($product_check);
-
-    if ($product_id <= 0 || mysqli_stmt_num_rows($product_check) === 0) {
-        $error = 'Vui lòng chọn sản phẩm hợp lệ.';
-    } elseif ($qty <= 0) {
-        $error = 'Số lượng phải lớn hơn 0.';
-    } elseif (!is_numeric($price) || $price <= 0) {
-        $error = 'Đơn giá phải là số lớn hơn 0.';
-    } elseif ($customer === '') {
-        $error = 'Vui lòng nhập tên khách hàng.';
-    } elseif (!$valid_date || $valid_date->format('Y-m-d') !== $date) {
-        $error = 'Ngày bán không hợp lệ.';
-    } else {
-        $sql = "INSERT INTO sales (product_id, qty, price, customer, date) VALUES (?, ?, ?, ?, ?)";
-        $statement = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($statement, 'iidss', $product_id, $qty, $price, $customer, $date);
-
-        if (mysqli_stmt_execute($statement)) {
-            header('Location: index.php?page=sales&status=added');
-            exit();
-        }
-        $error = 'Không thể thêm đơn hàng. Vui lòng thử lại.';
-    }
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit();
 }
 
-$products = mysqli_query($con, "SELECT id, name, sale_price FROM products ORDER BY name");
+if (!empty($_POST['product_id']) &&
+    !empty($_POST['qty']) &&
+    !empty($_POST['customer']) &&
+    !empty($_POST['date'])) {
+
+    $product_id = $_POST['product_id'];
+    $qty = $_POST['qty'];
+    $customer = $_POST['customer'];
+    $date = $_POST['date'];
+
+    $sql = "SELECT * FROM products WHERE id = '$product_id'";
+    $result = mysqli_query($con, $sql);
+    $product = mysqli_fetch_array($result);
+    $price = $product['sale_price'];
+
+    $sql = "INSERT INTO sales(product_id, qty, price, customer, date)
+            VALUES('$product_id', '$qty', '$price', '$customer', '$date')";
+
+    if (mysqli_query($con, $sql)) {
+        header("Location: index.php?page=sales");
+    } else {
+        echo "Lỗi SQL " . mysqli_error($con);
+    }
+}
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm đơn bán hàng</title>
+    <style>
+        .khung{
+            width: 600px;
+            padding: 25px;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 2px 5px #dddddd;
+        }
 
-<?php include_once(__DIR__ . '/../../layout/header.php'); ?>
-<?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
+        .nhom{
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
 
-<div class="main-content">
-    <div class="dashboard-heading">
-        <h2>Thêm Đơn Bán Hàng</h2>
-        <div class="breadcrumb">
-            <span>Quản lý bán hàng</span><span>/</span><span>Thêm mới</span>
-        </div>
+        .ten{
+            width: 150px;
+            font-weight: bold;
+        }
+
+        .nhap{
+            width: 400px;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .form_sumit{
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .nut{
+            padding: 9px 18px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .luu{
+            background-color: #0d6efd;
+        }
+
+        .quaylai{
+            background-color: #6c757d;
+        }
+
+    </style>
+</head>
+<body>
+    <?php include_once(__DIR__ . '/../../layout/header.php'); ?>
+    <?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
+
+    <div class="main-content">
+        <header>
+            <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
+            <div class="dashboard-heading">
+                <h2>Thêm Đơn Bán Hàng</h2>
+                <div class="breadcrumb">
+                <span>Trang chủ</span>
+                <span>/</span>
+                <span>Thêm Đơn Bán Hàng</span>
+            </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="body">
+                <div class="khung">
+                    <form action="" method="post">
+                        <div class="nhom">
+                            <label for="" class="ten">Sản phẩm</label>
+                            <select name="product_id" id="" class="nhap">
+                                <option value="">Chọn sản phẩm</option>
+                                <?php
+                                $sql = "SELECT * FROM products";
+                                $result = mysqli_query($con, $sql);
+                                while ($row = mysqli_fetch_array($result)) {
+                                ?>
+                                    <option value="<?php echo $row['id']; ?>">
+                                        <?php echo $row['name']; ?> - <?php echo $row['sale_price']; ?> đ
+                                    </option>
+                                <?php
+                                }
+                                ?>
+                            </select>
+                        </div>
+
+                        <div class="nhom">
+                            <label for="" class="ten">Số lượng</label>
+                            <input type="number" name="qty" placeholder="Nhập số lượng" class="nhap">
+                        </div>
+
+                        <div class="nhom">
+                            <label for="" class="ten">Khách hàng</label>
+                            <input type="text" name="customer" placeholder="Nhập tên khách hàng" class="nhap">
+                        </div>
+
+                        <div class="nhom">
+                            <label for="" class="ten">Ngày bán</label>
+                            <input type="date" name="date" class="nhap">
+                        </div>
+
+                        <div class="form_sumit">
+                            <input type="submit" value="Thêm đơn hàng" class="nut luu">
+                            <a href="index.php?page=sales" class="nut quaylai">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
-            <?php if ($error !== '') { ?>
-                <div class="alert alert-danger"><?php echo htmlspecialchars($error); ?></div>
-            <?php } ?>
-
-            <form method="post" class="row g-3">
-                <div class="col-md-6">
-                    <label class="form-label">Sản phẩm <span class="text-danger">*</span></label>
-                    <select name="product_id" id="product_id" class="form-select" required>
-                        <option value="">-- Chọn sản phẩm --</option>
-                        <?php while ($product = mysqli_fetch_assoc($products)) { ?>
-                            <option value="<?php echo $product['id']; ?>"
-                                    data-price="<?php echo $product['sale_price']; ?>"
-                                    <?php echo $product_id == $product['id'] ? 'selected' : ''; ?>>
-                                <?php echo htmlspecialchars($product['name']); ?>
-                            </option>
-                        <?php } ?>
-                    </select>
-                </div>
-
-                <div class="col-md-3">
-                    <label class="form-label">Số lượng <span class="text-danger">*</span></label>
-                    <input type="number" name="qty" class="form-control" min="1"
-                           value="<?php echo htmlspecialchars($qty); ?>" required>
-                </div>
-
-                <div class="col-md-3">
-                    <label class="form-label">Ngày bán <span class="text-danger">*</span></label>
-                    <input type="date" name="date" class="form-control"
-                           value="<?php echo htmlspecialchars($date); ?>" required>
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Khách hàng <span class="text-danger">*</span></label>
-                    <input type="text" placeholder="Nhập tên khách hàng" name="customer"  class="form-control" maxlength="255"
-                           value="<?php echo htmlspecialchars($customer); ?>" required>
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Đơn giá (VNĐ) <span class="text-danger">*</span></label>
-                    <input type="number" placeholder="Nhập đơn giá" name="price" id="price" class="form-control" min="1" step="1"
-                           value="<?php echo htmlspecialchars($price); ?>" required>
-                </div>
-
-                <div class="col-12">
-                    <button type="submit" class="btn btn-primary">Lưu đơn hàng</button>
-                    <a href="index.php?page=sales" class="btn btn-secondary">Quay lại</a>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
+    <?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
+</body>
+</html>

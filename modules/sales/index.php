@@ -1,97 +1,131 @@
-<?php
-require_once(__DIR__ . '/../../includes/load.php');
-page_require_level(1);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h2{
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
 
-// Lấy danh sách đơn bán hàng kèm tên sản phẩm.
-$sql = "SELECT sales.*, products.name AS product_name
-        FROM sales
-        LEFT JOIN products ON products.id = sales.product_id
-        ORDER BY sales.id DESC";
-$sales = mysqli_query($con, $sql);
+        .bang-don-hang{
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: white;
+        }
 
-$messages = [
-    'added' => 'Thêm đơn bán hàng thành công.',
-    'updated' => 'Cập nhật đơn bán hàng thành công.',
-    'deleted' => 'Xóa đơn bán hàng thành công.',
-    'not_found' => 'Không tìm thấy đơn bán hàng.'
-];
-$status = isset($_GET['status']) ? $_GET['status'] : '';
-?>
+        .bang-don-hang th,
+        .bang-don-hang td{
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
 
- <?php include_once(__DIR__ . '/../../layout/header.php'); ?> 
-<?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
+        .bang-don-hang th{
+            background: #f2f2f2;
+        }
 
-<div class="main-content">
+        .them{
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #1677ff;
+            background-color: #1677ff;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+        }
 
-    <div class="dashboard-heading">
-        <h2>Quản Lý Bán Hàng</h2>
-        <div class="breadcrumb">
-            <span>Trang chủ</span><span>/</span><span>Danh sách đơn hàng</span>
-        </div>
-    </div>
+        .sua,
+        .xoa{
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
 
-    <?php if (isset($messages[$status])) { ?>
-        <div class="alert <?php echo $status === 'not_found' ? 'alert-warning' : 'alert-success'; ?>">
-            <?php echo $messages[$status]; ?>
-        </div>
-    <?php } ?>
+        .sua{
+            color: black;
+            border-radius: 10px;
+            background-color: yellow;
+        }
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-            <h5 class="mb-0">Danh sách đơn bán hàng</h5>
-            <a href="index.php?page=sale_add" class="btn btn-primary">+ Thêm đơn hàng</a>
-        </div>
+        .xoa{
+            color: white;
+            border-radius: 10px;
+            background-color: red;
 
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="ps-3">Mã đơn</th>
-                            <th>Sản phẩm</th>
-                            <th>Số lượng</th>
-                            <th>Đơn giá</th>
-                            <th>Thành tiền</th>
-                            <th>Khách hàng</th>
-                            <th>Ngày bán</th>
-                            <th class="text-center">Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php if ($sales && mysqli_num_rows($sales) > 0) { ?>
-                            <?php while ($sale = mysqli_fetch_assoc($sales)) { ?>
-                                <tr>
-                                    <td class="ps-3">#<?php echo $sale['id']; ?></td>
-                                    <td><?php echo htmlspecialchars($sale['product_name'] ?: 'Sản phẩm đã xóa'); ?></td>
-                                    <td><?php echo $sale['qty']; ?></td>
-                                    <td><?php echo number_format($sale['price'], 0, ',', '.'); ?> đ</td>
-                                    <td class="fw-semibold text-primary">
-                                        <?php echo number_format($sale['qty'] * $sale['price'], 0, ',', '.'); ?> đ
-                                    </td>
-                                    <td><?php echo htmlspecialchars($sale['customer']); ?></td>
-                                    <td><?php echo date('d/m/Y', strtotime($sale['date'])); ?></td>
-                                    <td class="text-center text-nowrap">
-                                        <a href="index.php?page=sale_edit&id=<?php echo $sale['id']; ?>"
-                                           class="btn btn-sm btn-warning">Sửa</a>
-
-                                        <form method="post" action="index.php?page=sale_delete" class="d-inline"
-                                              onsubmit="return confirm('Bạn có chắc muốn xóa đơn hàng này?');">
-                                            <input type="hidden" name="id" value="<?php echo $sale['id']; ?>">
-                                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            <?php } ?>
-                        <?php } else { ?>
-                            <tr>
-                                <td colspan="8" class="text-center text-muted py-4">Chưa có đơn bán hàng.</td>
-                            </tr>
-                        <?php } ?>
-                    </tbody>
-                </table>
+        }
+    </style>
+</head>
+<body>
+    <?php
+    require_once(__DIR__ . '/../../includes/load.php');
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: index.php");
+        exit();
+    }?>
+    <?php include_once(__DIR__ . '/../../layout/header.php'); ?>
+    <?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
+    <div class="main-content">
+        <header>
+        <!-- TOPBAR -->
+        <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
+        <!-- PAGE TITLE -->
+        <div class="dashboard-heading">
+            <h2>Danh Sách Đơn Hàng</h2>
+            <div class="breadcrumb">
+                <span>Trang chủ</span>
+                <span>/</span>
+                <span>Danh Sách Đơn Hàng</span>
             </div>
         </div>
-    </div>
-</div>
+        </header>
 
-<?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
+        <main>
+        <a class="them" href="index.php?page=sale_add">Thêm đơn hàng</a>
+
+        <table class="bang-don-hang">
+            <tr>
+                <th>Mã đơn</th>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+                <th>Khách hàng</th>
+                <th>Ngày bán</th>
+                <th>Thao tác</th>
+            </tr>
+            <?php
+            $sql = "SELECT sales.*, products.name
+                    FROM sales
+                    JOIN products ON sales.product_id = products.id";
+            $result = mysqli_query($con, $sql);
+
+            while ($row = mysqli_fetch_array($result)) {
+            ?>
+                <tr>
+                    <td><?php echo $row['id']; ?></td>
+                    <td><?php echo $row['name']; ?></td>
+                    <td><?php echo $row['qty']; ?></td>
+                    <td><?php echo number_format($row['price']); ?> đ</td>
+                    <td><?php echo number_format($row['qty'] * $row['price']); ?> đ</td>
+                    <td><?php echo $row['customer']; ?></td>
+                    <td><?php echo $row['date']; ?></td>
+                    <td>
+                        <a class="sua" href="index.php?page=sale_edit&id=<?php echo $row['id']; ?>">Sửa</a>
+                        <a class="xoa" href="index.php?page=sale_delete&id=<?php echo $row['id']; ?>">Xóa</a>
+                    </td>
+                </tr>
+            <?php
+            }
+            ?>
+        </table>
+        </main>
+    </div>
+    <?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
+</body>
+</html>
