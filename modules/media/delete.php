@@ -6,12 +6,17 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+if ($_SESSION['user_level'] != 1 && $_SESSION['user_level'] != 2) {
+    header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=sales");
+    exit();
+}
+
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
 
     // Không cho xóa ảnh mặc định (id = 1)
     if ($id == 1) {
-        header("Location: /quan-li-kho-nhap-xuat-hang-/modules/media/index.php?thongbao=khong_the_xoa");
+        header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=media&thongbao=khong_the_xoa");
         exit();
     }
 
@@ -34,11 +39,11 @@ if (isset($_GET['id'])) {
         // Xóa bản ghi trong bảng media
         mysqli_query($con, "DELETE FROM media WHERE id = $id");
 
-        header("Location: /quan-li-kho-nhap-xuat-hang-/modules/media/index.php?thongbao=xoa_ok");
+        header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=media&thongbao=xoa_ok");
         exit();
     }
 }
 
-header("Location: /quan-li-kho-nhap-xuat-hang-/modules/media/index.php");
+header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=media");
 exit();
 ?>

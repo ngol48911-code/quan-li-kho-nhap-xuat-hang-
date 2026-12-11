@@ -81,6 +81,11 @@ switch ($page) {
         require_once './modules/categories/delete.php';
         break;
 
+    // MEDIA
+    case 'media':
+        require_once './modules/media/index.php';
+        break;
+
     // PROFILE
     case 'profile':
         require_once './modules/users/profile.php';

@@ -6,27 +6,37 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+if ($_SESSION['user_level'] != 1 && $_SESSION['user_level'] != 2) {
+    header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=sales");
+    exit();
+}
+
 if (isset($_POST['submit']) && isset($_FILES['file_upload'])) {
     $file = $_FILES['file_upload'];
 
     // Kiểm tra có lỗi khi chọn file không
     if ($file['error'] != 0) {
-        header("Location: /quan-li-kho-nhap-xuat-hang-/modules/media/index.php?thongbao=loi_upload");
+        header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=media&thongbao=loi_upload");
         exit();
     }
 
     $ten_file = basename($file['name']);
-    $loai_file = $file['type'];
     $duong_dan_tam = $file['tmp_name'];
 
-    // Lấy đuôi file và kiểm tra có phải file ảnh không
+    // Kiểm tra đuôi file hợp lệ
     $duoi_file = strtolower(pathinfo($ten_file, PATHINFO_EXTENSION));
     $cho_phep = array('jpg', 'jpeg', 'png', 'gif', 'webp');
 
-    if (!in_array($duoi_file, $cho_phep)) {
-        header("Location: /quan-li-kho-nhap-xuat-hang-/modules/media/index.php?thongbao=loi_file");
+    // Dùng getimagesize() kiểm tra file thực sự là ảnh (không chỉ tin trình duyệt gửi)
+    $thong_tin_anh = getimagesize($duong_dan_tam);
+
+    if (!in_array($duoi_file, $cho_phep) || $thong_tin_anh === false) {
+        header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=media&thongbao=loi_file");
         exit();
     }
+
+    // Lấy kiểu ảnh thật từ getimagesize thay vì từ trình duyệt gửi
+    $loai_file = $thong_tin_anh['mime'];
 
     // Nếu trùng tên file thì thêm thời gian vào trước tên để tránh ghi đè
     $thu_muc_luu = __DIR__ . '/../../uploads/products/';
@@ -41,12 +51,12 @@ if (isset($_POST['submit']) && isset($_FILES['file_upload'])) {
 
         $sql = "INSERT INTO media (file_name, file_type) VALUES ('$ten_file_sql', '$loai_file_sql')";
         if (mysqli_query($con, $sql)) {
-            header("Location: /quan-li-kho-nhap-xuat-hang-/modules/media/index.php?thongbao=them_ok");
+            header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=media&thongbao=them_ok");
             exit();
         }
     }
 }
 
-header("Location: /quan-li-kho-nhap-xuat-hang-/modules/media/index.php?thongbao=loi_upload");
+header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=media&thongbao=loi_upload");
 exit();
 ?>
