@@ -9,6 +9,11 @@ switch ($page) {
     case 'dashboard':
         require_once './modules/dashboard/index.php';
         break;
+    case 'logout':
+        require_once './modules/auth/logout.php';
+        break;
+    
+    
 
     case 'groups':
         require_once './modules/users/groups.php';

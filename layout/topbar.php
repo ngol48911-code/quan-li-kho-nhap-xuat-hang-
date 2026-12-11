@@ -37,9 +37,9 @@
                 <li><hr class="dropdown-divider"></li>
 
                 <li>
-                    <a class="dropdown-item" href="modules/auth/logout.php">
-                        ⏻ Logout
-                    </a>
+                    <a class="dropdown-item" href="/quan-li-kho-nhap-xuat-hang-/modules/auth/logout.php">
+    ⏻ Logout
+</a>
                 </li>
             </ul>
         </div>
