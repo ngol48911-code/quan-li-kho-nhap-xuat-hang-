@@ -5,6 +5,8 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+$thongbao = "";
+
 if (!empty($_POST['product_id']) &&
     !empty($_POST['qty']) &&
     !empty($_POST['customer']) &&
@@ -20,13 +22,20 @@ if (!empty($_POST['product_id']) &&
     $product = mysqli_fetch_array($result);
     $price = $product['sale_price'];
 
-    $sql = "INSERT INTO sales(product_id, qty, price, customer, date)
-            VALUES('$product_id', '$qty', '$price', '$customer', '$date')";
-
-    if (mysqli_query($con, $sql)) {
-        header("Location: index.php?page=sales");
+    if ($qty <= 0 || $qty > $product['quantity']) {
+        $thongbao = "Số lượng không hợp lệ hoặc trong kho không đủ";
     } else {
-        echo "Lỗi SQL " . mysqli_error($con);
+        $sql = "INSERT INTO sales(product_id, qty, price, customer, date)
+                VALUES('$product_id', '$qty', '$price', '$customer', '$date')";
+
+        if (mysqli_query($con, $sql)) {
+            $sql = "UPDATE products SET quantity = quantity - $qty
+                    WHERE id = $product_id";
+            mysqli_query($con, $sql);
+            header("Location: index.php?page=sales");
+        } else {
+            echo "Lỗi SQL " . mysqli_error($con);
+        }
     }
 }
 ?>
@@ -101,6 +110,10 @@ if (!empty($_POST['product_id']) &&
             color: #6c757d;
         }
 
+        .thongbao{
+            margin-bottom: 15px;
+        }
+
     </style>
 </head>
 <body>
@@ -123,6 +136,9 @@ if (!empty($_POST['product_id']) &&
         <main>
             <div class="body">
                 <div class="khung">
+                    <?php if ($thongbao != "") { ?>
+                        <div class="thongbao"><?php echo $thongbao; ?></div>
+                    <?php } ?>
                     <form action="" method="post">
                         <div class="nhom">
                             <label for="" class="ten">Sản phẩm</label>
@@ -134,7 +150,7 @@ if (!empty($_POST['product_id']) &&
                                 while ($row = mysqli_fetch_array($result)) {
                                 ?>
                                     <option value="<?php echo $row['id']; ?>">
-                                        <?php echo $row['name']; ?> - <?php echo $row['sale_price']; ?> đ
+                                        <?php echo $row['name']; ?> - Còn <?php echo $row['quantity']; ?> sản phẩm
                                     </option>
                                 <?php
                                 }
@@ -144,7 +160,7 @@ if (!empty($_POST['product_id']) &&
 
                         <div class="nhom">
                             <label for="" class="ten">Số lượng</label>
-                            <input type="number" name="qty" placeholder="Nhập số lượng" class="nhap">
+                            <input type="number" name="qty" min="1" placeholder="Nhập số lượng" class="nhap">
                         </div>
 
                         <div class="nhom">

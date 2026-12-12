@@ -6,6 +6,11 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $id = $_GET['id'];
+$thongbao = "";
+
+$sql = "SELECT * FROM sales WHERE id = $id";
+$result = mysqli_query($con, $sql);
+$sale = mysqli_fetch_array($result);
 
 if (!empty($_POST['product_id']) &&
     !empty($_POST['qty']) &&
@@ -22,24 +27,45 @@ if (!empty($_POST['product_id']) &&
     $product = mysqli_fetch_array($result);
     $price = $product['sale_price'];
 
-    $sql = "UPDATE sales SET
-            product_id = '$product_id',
-            qty = '$qty',
-            price = '$price',
-            customer = '$customer',
-            date = '$date'
-            WHERE id = '$id'";
+    $quantity = $product['quantity'];
 
-    if (mysqli_query($con, $sql)) {
-        header("Location: index.php?page=sales");
+    if ($product_id == $sale['product_id']) {
+        $quantity = $quantity + $sale['qty'];
+    }
+
+    if ($qty <= 0 || $qty > $quantity) {
+        $thongbao = "Số lượng không hợp lệ hoặc trong kho không đủ";
     } else {
-        echo "Lỗi SQL " . mysqli_error($con);
+        if ($product_id == $sale['product_id']) {
+            $quantity = $quantity - $qty;
+            $sql = "UPDATE products SET quantity = $quantity
+                    WHERE id = $product_id";
+            mysqli_query($con, $sql);
+        } else {
+            $sql = "UPDATE products SET quantity = quantity + " . $sale['qty'] . "
+                    WHERE id = " . $sale['product_id'];
+            mysqli_query($con, $sql);
+
+            $sql = "UPDATE products SET quantity = quantity - $qty
+                    WHERE id = $product_id";
+            mysqli_query($con, $sql);
+        }
+
+        $sql = "UPDATE sales SET
+                product_id = '$product_id',
+                qty = '$qty',
+                price = '$price',
+                customer = '$customer',
+                date = '$date'
+                WHERE id = '$id'";
+
+        if (mysqli_query($con, $sql)) {
+            header("Location: index.php?page=sales");
+        } else {
+            echo "Lỗi SQL " . mysqli_error($con);
+        }
     }
 }
-
-$sql = "SELECT * FROM sales WHERE id = $id";
-$result = mysqli_query($con, $sql);
-$sale = mysqli_fetch_array($result);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -112,6 +138,10 @@ $sale = mysqli_fetch_array($result);
             color: #6c757d;
         }
 
+        .thongbao{
+            margin-bottom: 15px;
+        }
+
     </style>
 </head>
 <body>
@@ -134,6 +164,9 @@ $sale = mysqli_fetch_array($result);
         <main>
             <div class="body">
                 <div class="khung">
+                    <?php if ($thongbao != "") { ?>
+                        <div class="thongbao"><?php echo $thongbao; ?></div>
+                    <?php } ?>
                     <form action="" method="post">
                         <div class="nhom">
                             <label for="" class="ten">Sản phẩm</label>
@@ -145,7 +178,7 @@ $sale = mysqli_fetch_array($result);
                                 ?>
                                     <option value="<?php echo $row['id']; ?>"
                                         <?php if ($sale['product_id'] == $row['id']) { echo "selected"; } ?>>
-                                        <?php echo $row['name']; ?> - <?php echo $row['sale_price']; ?> đ
+                                        <?php echo $row['name']; ?> - Còn <?php echo $row['quantity']; ?> sản phẩm
                                     </option>
                                 <?php
                                 }
@@ -155,7 +188,7 @@ $sale = mysqli_fetch_array($result);
 
                         <div class="nhom">
                             <label for="" class="ten">Số lượng</label>
-                            <input type="number" name="qty" value="<?php echo $sale['qty']; ?>" class="nhap">
+                            <input type="number" name="qty" min="1" value="<?php echo $sale['qty']; ?>" class="nhap">
                         </div>
 
                         <div class="nhom">
