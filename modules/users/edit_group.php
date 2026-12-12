@@ -58,26 +58,26 @@ if (isset($_POST['btn_update_group'])) {
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
 <style>
-    .khung-form {
+    .khung_form {
         max-width: 550px;
         background-color: #ffffff;
         border-radius: 8px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         overflow: hidden;
     }
-    .khung-form-header {
+    .khung_form_header {
         padding: 16px 20px;
         border-bottom: 1px solid #dee2e6;
     }
-    .khung-form-header h5 {
+    .khung_form_header h5 {
         margin: 0;
         font-size: 18px;
         font-weight: 700;
     }
-    .khung-form-body {
+    .khung_form_body {
         padding: 20px;
     }
-    .loi-thong-bao {
+    .loi_thong_bao {
         background-color: #f8d7da;
         color: #842029;
         border: 1px solid #f5c2c7;
@@ -85,16 +85,16 @@ if (isset($_POST['btn_update_group'])) {
         padding: 10px 14px;
         margin-bottom: 16px;
     }
-    .nhom-input {
+    .nhom_input {
         margin-bottom: 16px;
     }
-    .nhom-input label {
+    .nhom_input label {
         display: block;
         margin-bottom: 6px;
         font-size: 14px;
         font-weight: 500;
     }
-    .o-nhap {
+    .o_nhap {
         width: 100%;
         padding: 8px 12px;
         font-size: 15px;
@@ -102,11 +102,11 @@ if (isset($_POST['btn_update_group'])) {
         border-radius: 6px;
         background-color: #ffffff;
     }
-    .o-nhap:focus {
+    .o_nhap:focus {
         outline: none;
         border-color: #86b7fe;
     }
-    .hang-nut {
+    .hang_nut {
         display: flex;
         gap: 8px;
     }
@@ -119,18 +119,18 @@ if (isset($_POST['btn_update_group'])) {
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-cap-nhat {
+    .nut_cap_nhat {
         background-color: #ffc107;
         color: #000000;
     }
-    .nut-cap-nhat:hover {
+    .nut_cap_nhat:hover {
         background-color: #ffca2c;
     }
-    .nut-quay-lai {
+    .nut_quay_lai {
         background-color: #6c757d;
         color: #ffffff;
     }
-    .nut-quay-lai:hover {
+    .nut_quay_lai:hover {
         background-color: #5c636a;
     }
 </style>
@@ -147,41 +147,41 @@ if (isset($_POST['btn_update_group'])) {
             <span>Chỉnh sửa</span>
         </div>
     </div>
-    <div class="khung-form">
-        <div class="khung-form-header">
+    <div class="khung_form">
+        <div class="khung_form_header">
             <h5>CẬP NHẬT NHÓM NGƯỜI DÙNG</h5>
         </div>
-        <div class="khung-form-body">
+        <div class="khung_form_body">
             <?php if ($thong_bao != "") { ?>
-                <div class="loi-thong-bao">
+                <div class="loi_thong_bao">
                     <?php echo $thong_bao; ?>
                 </div>
             <?php } ?>
             <form action="" method="POST">
-                <div class="nhom-input">
+                <div class="nhom_input">
                     <label>Tên nhóm</label>
-                    <input type="text" name="group_name" class="o-nhap"
+                    <input type="text" name="group_name" class="o_nhap"
                            value="<?php echo htmlspecialchars($group['group_name']); ?>" required>
                 </div>
                 <!-- Chỉ cho phép chọn 3 cấp độ 1, 2, 3 -->
-                <div class="nhom-input">
+                <div class="nhom_input">
                     <label>Cấp độ (Level)</label>
-                    <select name="group_level" class="o-nhap" required>
+                    <select name="group_level" class="o_nhap" required>
                         <option value="1" <?php if ($group['group_level'] == 1) echo 'selected'; ?>>Cấp 1 (Admin)</option>
                         <option value="2" <?php if ($group['group_level'] == 2) echo 'selected'; ?>>Cấp 2 (Special / Quản lý)</option>
                         <option value="3" <?php if ($group['group_level'] == 3) echo 'selected'; ?>>Cấp 3 (User / Nhân viên)</option>
                     </select>
                 </div>
-                <div class="nhom-input">
+                <div class="nhom_input">
                     <label>Trạng thái</label>
-                    <select name="group_status" class="o-nhap">
+                    <select name="group_status" class="o_nhap">
                         <option value="1" <?php if ($group['group_status'] == 1) echo 'selected'; ?>>Hoạt động</option>
                         <option value="0" <?php if ($group['group_status'] == 0) echo 'selected'; ?>>Không hoạt động</option>
                     </select>
                 </div>
-                <div class="hang-nut">
-                    <button type="submit" name="btn_update_group" class="nut nut-cap-nhat">Cập nhật</button>
-                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups" class="nut nut-quay-lai">Quay lại</a>
+                <div class="hang_nut">
+                    <button type="submit" name="btn_update_group" class="nut nut_cap_nhat">Cập nhật</button>
+                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups" class="nut nut_quay_lai">Quay lại</a>
                 </div>
             </form>
         </div>

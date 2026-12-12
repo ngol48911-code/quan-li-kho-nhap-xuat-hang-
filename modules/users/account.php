@@ -94,7 +94,7 @@ unset($sql, $sql2, $sql3, $sql_check);
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
 <style>
-    .khung-form {
+    .khung_form {
         max-width: 550px;
         background-color: #ffffff;
         border-radius: 8px;
@@ -102,33 +102,33 @@ unset($sql, $sql2, $sql3, $sql_check);
         overflow: hidden;
         margin-bottom: 24px;
     }
-    .khung-form-header {
+    .khung_form_header {
         padding: 16px 20px;
         border-bottom: 1px solid #dee2e6;
     }
-    .khung-form-header h5 {
+    .khung_form_header h5 {
         margin: 0;
         font-size: 18px;
         font-weight: 700;
     }
-    .khung-form-body {
+    .khung_form_body {
         padding: 20px;
     }
-    .loi-thong-bao {
+    .loi_thong_bao {
         background-color: #f8d7da;
         color: #842029;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;
     }
-    .nhom-input {
+    .nhom_input {
         margin-bottom: 16px;
     }
-    .nhom-input label {
+    .nhom_input label {
         display: block;
         margin-bottom: 6px;
     }
-    .o-nhap {
+    .o_nhap {
         width: 100%;
         box-sizing: border-box;
         padding: 8px 12px;
@@ -145,9 +145,9 @@ unset($sql, $sql2, $sql3, $sql_check);
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-cap-nhat     { background-color: #ffc107; color: #000000; }
-    .nut-doi-mat-khau { background-color: #0d6efd; color: #ffffff; }
-    .nut-quay-lai     { background-color: #6c757d; color: #ffffff; }
+    .nut_cap_nhat     { background-color: #ffc107; color: #000000; }
+    .nut_doi_mat_khau { background-color: #0d6efd; color: #ffffff; }
+    .nut_quay_lai     { background-color: #6c757d; color: #ffffff; }
 </style>
 
 <div class="main-content">
@@ -165,60 +165,60 @@ unset($sql, $sql2, $sql3, $sql_check);
     </div>
 
     <!-- CẬP NHẬT THÔNG TIN -->
-    <div class="khung-form">
-        <div class="khung-form-header">
+    <div class="khung_form">
+        <div class="khung_form_header">
             <h5>CẬP NHẬT THÔNG TIN CÁ NHÂN</h5>
         </div>
 
-        <div class="khung-form-body">
+        <div class="khung_form_body">
             <?php
             if($loi_thong_tin != ""){
-                echo "<div class = 'loi-thong-bao'>" . htmlspecialchars($loi_thong_tin) . "</div>";
+                echo "<div class = 'loi_thong_bao'>{$loi_thong_tin}</div>";
             }
             echo "
             <form action = '' method = 'POST'>
-                <div class = 'nhom-input'>
+                <div class = 'nhom_input'>
                     <label>Họ và tên</label>
-                    <input type = text value = '" . htmlspecialchars($user['name']) . "' name = 'name' class = 'o-nhap' maxlength = '60' required>
+                    <input type = text value = '{$user['name']}' name = 'name' class = 'o_nhap' maxlength = '60' required>
                 </div>
-                <div class = 'nhom-input'>
+                <div class = 'nhom_input'>
                     <label>Tên đăng nhập</label>
-                    <input type = text value = '" . htmlspecialchars($user['username']) . "' name = 'username' class = 'o-nhap' maxlength = '50' required>
+                    <input type = text value = '{$user['username']}' name = 'username' class = 'o_nhap' maxlength = '50' required>
                 </div>
-                <input type = submit value = 'Cập nhật thông tin' name = 'btn_update_profile' class = 'nut nut-cap-nhat'>
-                <a href = '$url_profile' class = 'nut nut-quay-lai'>Quay lại</a>
+                <input type = submit value = 'Cập nhật thông tin' name = 'btn_update_profile' class = 'nut nut_cap_nhat'>
+                <a href = '$url_profile' class = 'nut nut_quay_lai'>Quay lại</a>
             </form>";
             ?>
         </div>
     </div>
 
     <!-- ĐỔI MẬT KHẨU -->
-    <div class="khung-form">
-        <div class="khung-form-header">
+    <div class="khung_form">
+        <div class="khung_form_header">
             <h5>ĐỔI MẬT KHẨU</h5>
         </div>
 
-        <div class="khung-form-body">
+        <div class="khung_form_body">
             <?php
             if($loi_mat_khau != ""){
-                echo "<div class = 'loi-thong-bao'>" . htmlspecialchars($loi_mat_khau) . "</div>";
+                echo "<div class = 'loi_thong_bao'>{$loi_mat_khau}</div>";
             }
             echo "
             <form action = '' method = 'POST'>
-                <div class = 'nhom-input'>
+                <div class = 'nhom_input'>
                     <label>Mật khẩu hiện tại</label>
-                    <input type = password name = 'old_password' class = 'o-nhap' required>
+                    <input type = password name = 'old_password' class = 'o_nhap' required>
                 </div>
-                <div class = 'nhom-input'>
+                <div class = 'nhom_input'>
                     <label>Mật khẩu mới (tối thiểu 6 ký tự)</label>
-                    <input type = password name = 'new_password' class = 'o-nhap' required>
+                    <input type = password name = 'new_password' class = 'o_nhap' required>
                 </div>
-                <div class = 'nhom-input'>
+                <div class = 'nhom_input'>
                     <label>Nhập lại mật khẩu mới</label>
-                    <input type = password name = 'confirm_password' class = 'o-nhap' required>
+                    <input type = password name = 'confirm_password' class = 'o_nhap' required>
                 </div>
-                <input type = submit value = 'Đổi mật khẩu' name = 'btn_change_password' class = 'nut nut-doi-mat-khau'>
-                <a href = '$url_profile' class = 'nut nut-quay-lai'>Quay lại</a>
+                <input type = submit value = 'Đổi mật khẩu' name = 'btn_change_password' class = 'nut nut_doi_mat_khau'>
+                <a href = '$url_profile' class = 'nut nut_quay_lai'>Quay lại</a>
             </form>";
             ?>
         </div>

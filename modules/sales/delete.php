@@ -5,10 +5,6 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: index.php");
     exit();
 }
-if ($_SESSION['user_level'] != 1 && $_SESSION['user_level'] != 3) {
-    header("Location: index.php?page=dashboard");
-    exit();
-}
 
 if (isset($_GET['id'])) {
     $id = $_GET['id'];

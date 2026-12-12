@@ -18,49 +18,49 @@ $result = mysqli_query($con, $sql);
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
 <style>
-    .khung-card {
+    .khung_card {
         background-color: #ffffff;
         border-radius: 8px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         overflow: hidden;
     }
-    .khung-header {
+    .khung_header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 16px 20px;
         border-bottom: 1px solid #dee2e6;
     }
-    .khung-header h5 {
+    .khung_header h5 {
         margin: 0;
         font-size: 18px;
         font-weight: 700;
     }
-    .khung-bang {
+    .khung_bang {
         overflow-x: auto;
     }
-    .bang-du-lieu {
+    .bang_du_lieu {
         width: 100%;
         border-collapse: collapse;
     }
-    .bang-du-lieu th,
-    .bang-du-lieu td {
+    .bang_du_lieu th,
+    .bang_du_lieu td {
         border: 1px solid #dee2e6;
         padding: 10px 12px;
         vertical-align: middle;
     }
-    .bang-du-lieu thead th {
+    .bang_du_lieu thead th {
         background-color: #f8f9fa;
         text-align: center;
         font-weight: 600;
     }
-    .bang-du-lieu tbody tr:hover {
+    .bang_du_lieu tbody tr:hover {
         background-color: #f5f5f5;
     }
-    .can-giua {
+    .can_giua {
         text-align: center;
     }
-    .trong-du-lieu {
+    .trong_du_lieu {
         text-align: center;
         padding: 24px;
         color: #6c757d;
@@ -72,15 +72,15 @@ $result = mysqli_query($con, $sql);
         font-weight: 600;
         border-radius: 5px;
     }
-    .nhan-quyen {
+    .nhan_quyen {
         background-color: #0dcaf0;
         color: #000000;
     }
-    .nhan-xanh {
+    .nhan_xanh {
         background-color: #198754;
         color: #ffffff;
     }
-    .nhan-do {
+    .nhan_do {
         background-color: #dc3545;
         color: #ffffff;
     }
@@ -92,25 +92,25 @@ $result = mysqli_query($con, $sql);
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-them {
+    .nut_them {
         background-color: #0d6efd;
         color: #ffffff;
     }
-    .nut-them:hover {
+    .nut_them:hover {
         background-color: #0b5ed7;
     }
-    .nut-sua {
+    .nut_sua {
         background-color: #ffc107;
         color: #000000;
     }
-    .nut-sua:hover {
+    .nut_sua:hover {
         background-color: #ffca2c;
     }
-    .nut-xoa {
+    .nut_xoa {
         background-color: #dc3545;
         color: #ffffff;
     }
-    .nut-xoa:hover {
+    .nut_xoa:hover {
         background-color: #bb2d3b;
     }
 </style>
@@ -127,14 +127,14 @@ $result = mysqli_query($con, $sql);
         </div>
     </div>
 
-    <div class="khung-card">
-        <div class="khung-header">
+    <div class="khung_card">
+        <div class="khung_header">
             <h5>DANH SÁCH NGƯỜI DÙNG</h5>
-            <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=add_user" class="nut nut-them">+ Thêm người dùng</a>
+            <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=add_user" class="nut nut_them">+ Thêm người dùng</a>
         </div>
 
-        <div class="khung-bang">
-            <table class="bang-du-lieu">
+        <div class="khung_bang">
+            <table class="bang_du_lieu">
                 <thead>
                     <tr>
                         <th style="width: 60px;">#</th>
@@ -152,28 +152,28 @@ $result = mysqli_query($con, $sql);
                         while ($row = mysqli_fetch_assoc($result)) {
                     ?>
                             <tr>
-                                <td class="can-giua"><?php echo $stt++; ?></td>
+                                <td class="can_giua"><?php echo $stt++; ?></td>
                                 <td><?php echo $row['name']; ?></td>
                                 <td><?php echo $row['username']; ?></td>
-                                <td class="can-giua">
-                                    <span class="nhan nhan-quyen">
+                                <td class="can_giua">
+                                    <span class="nhan nhan_quyen">
                                         <?php echo $row['group_name'] ? $row['group_name'] : 'Cấp ' . $row['user_level']; ?>
                                     </span>
                                 </td>
-                                <td class="can-giua">
+                                <td class="can_giua">
                                     <?php
                                     if ($row['status'] == 1) {
-                                        echo '<span class="nhan nhan-xanh">Hoạt động</span>';
+                                        echo '<span class="nhan nhan_xanh">Hoạt động</span>';
                                     } else {
-                                        echo '<span class="nhan nhan-do">Bị khóa</span>';
+                                        echo '<span class="nhan nhan_do">Bị khóa</span>';
                                     }
                                     ?>
                                 </td>
-                                <td class="can-giua">
-                                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_user&id=<?php echo $row['id']; ?>" class="nut nut-sua">Sửa</a>
+                                <td class="can_giua">
+                                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_user&id=<?php echo $row['id']; ?>" class="nut nut_sua">Sửa</a>
                                     <?php if ($row['id'] != $_SESSION['user_id']) { ?>
                                         <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=delete_user&id=<?php echo $row['id']; ?>"
-                                           class="nut nut-xoa"
+                                           class="nut nut_xoa"
                                            onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?');">Xóa</a>
                                     <?php } ?>
                                 </td>
@@ -183,7 +183,7 @@ $result = mysqli_query($con, $sql);
                     } else {
                     ?>
                         <tr>
-                            <td colspan="6" class="trong-du-lieu">
+                            <td colspan="6" class="trong_du_lieu">
                                 Chưa có người dùng nào.
                             </td>
                         </tr>

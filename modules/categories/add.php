@@ -27,65 +27,51 @@ unset($sql2);
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
 <style>
-    .khung-form {
+    .tieude{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #cccccc;
+    }
+    .duongdan{ color: #6c757d; }
+
+    .khung_form{
         max-width: 550px;
         background-color: #ffffff;
-        border-radius: 8px;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-    .khung-form-header {
-        padding: 16px 20px;
-        border-bottom: 1px solid #dee2e6;
-    }
-    .khung-form-header h5 {
-        margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-    }
-    .khung-form-body {
         padding: 20px;
+        border-radius: 8px;
     }
-    .thong-bao {
+    .khung_form h5{ margin: 0 0 16px 0; font-size: 18px; }
+    .thong_bao{
         background-color: #d1e7dd;
-        color: #0f5132;
-        border-radius: 6px;
-        padding: 10px 14px;
+        padding: 10px;
         margin-bottom: 16px;
     }
-    .nhom-input {
-        margin-bottom: 16px;
-    }
-    .nhom-input label {
-        display: block;
-        margin-bottom: 6px;
-    }
-    .o-nhap {
+    .nhom_input{ margin-bottom: 16px; }
+    .o_nhap{
         width: 100%;
         box-sizing: border-box;
-        padding: 8px 12px;
-        font-size: 15px;
+        padding: 8px;
         border: 1px solid #ced4da;
-        border-radius: 6px;
     }
-    .nut {
-        display: inline-block;
+    .nut{
         padding: 8px 16px;
-        font-size: 14px;
         border: none;
-        border-radius: 6px;
         text-decoration: none;
         cursor: pointer;
+        color: #ffffff;
     }
-    .nut-luu      { background-color: #0d6efd; color: #ffffff; }
-    .nut-quay-lai { background-color: #6c757d; color: #ffffff; }
+    .nut_luu{ background-color: #0d6efd; }
+    .nut_quay_lai{ background-color: #6c757d; }
 </style>
 
 <div class="main-content">
     <?php include __DIR__ . '/../../layout/topbar.php'; ?>
 
-    <div class="dashboard-heading">
+    <div class="tieude">
         <h2>Thêm Danh Mục</h2>
-        <div class="breadcrumb">
+        <div class="duongdan">
             <span>Trang chủ</span>
             <span>/</span>
             <span>Danh mục sản phẩm</span>
@@ -94,23 +80,18 @@ unset($sql2);
         </div>
     </div>
 
-    <div class="khung-form">
-        <div class="khung-form-header">
-            <h5>THÊM DANH MỤC MỚI</h5>
-        </div>
-
-        <div class="khung-form-body">
-            <?php if ($thong_bao != "") { echo "<div class = 'thong-bao'>$thong_bao</div>"; } ?>
+    <div class="khung_form">
+        <h5>THÊM DANH MỤC MỚI</h5>
+            <?php if ($thong_bao != "") { echo "<div class = 'thong_bao'>$thong_bao</div>"; } ?>
 
             <form action = '' method = 'POST'>
-                <div class = 'nhom-input'>
+                <div class = 'nhom_input'>
                     <label>Tên danh mục</label>
-                    <input type = text value = '' name = 'name' class = 'o-nhap' required>
+                    <input type = text value = '' name = 'name' class = 'o_nhap' required>
                 </div>
-                <input type = submit value = 'Tạo mới danh mục' name = 'insert' class = 'nut nut-luu'>
-                <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=categories" class="nut nut-quay-lai">Quay lại</a>
+                <input type = submit value = 'Tạo mới danh mục' name = 'insert' class = 'nut nut_luu'>
+                <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=categories" class="nut nut_quay_lai">Quay lại</a>
             </form>
-        </div>
     </div>
 </div>
 

@@ -47,31 +47,31 @@ if(isset($_POST['btn-login'])){
             font-family: "Segoe UI", Arial, sans-serif;
             background-color: #f8f9fa;
         }
-        .login-wrap {
+        .login_wrap {
             max-width: 400px;
             margin: 100px auto 0;
             padding: 0 15px;
         }
-        .login-card {
+        .login_card {
             background-color: #ffffff;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
             overflow: hidden;
         }
-        .login-header {
+        .login_header {
             background-color: #0d6efd;
             color: #ffffff;
             text-align: center;
             padding: 16px;
         }
-        .login-header h4 {
+        .login_header h4 {
             margin: 0;
             font-size: 20px;
         }
-        .login-body {
+        .login_body {
             padding: 24px;
         }
-        .loi-thong-bao {
+        .loi_thong_bao {
             background-color: #f8d7da;
             color: #842029;
             border: 1px solid #f5c2c7;
@@ -80,27 +80,27 @@ if(isset($_POST['btn-login'])){
             margin-bottom: 16px;
             font-size: 14px;
         }
-        .nhom-input {
+        .nhom_input {
             margin-bottom: 16px;
         }
-        .nhom-input label {
+        .nhom_input label {
             display: block;
             margin-bottom: 6px;
             font-size: 14px;
             color: #212529;
         }
-        .nhom-input input {
+        .nhom_input input {
             width: 100%;
             padding: 8px 12px;
             font-size: 15px;
             border: 1px solid #ced4da;
             border-radius: 6px;
         }
-        .nhom-input input:focus {
+        .nhom_input input:focus {
             outline: none;
             border-color: #86b7fe;
         }
-        .nut-dang-nhap {
+        .nut_dang_nhap {
             width: 100%;
             padding: 10px;
             background-color: #0d6efd;
@@ -110,33 +110,33 @@ if(isset($_POST['btn-login'])){
             font-size: 16px;
             cursor: pointer;
         }
-        .nut-dang-nhap:hover {
+        .nut_dang_nhap:hover {
             background-color: #0b5ed7;
         }
     </style>
 </head>
 <body>
-    <div class="login-wrap">
-        <div class="login-card">
-            <div class="login-header">
+    <div class="login_wrap">
+        <div class="login_card">
+            <div class="login_header">
                 <h4>ĐĂNG NHẬP KHO HÀNG</h4>
             </div>
-            <div class="login-body">
+            <div class="login_body">
                 <?php if ($thong_bao != "") { ?>
-                    <div class="loi-thong-bao">
+                    <div class="loi_thong_bao">
                         <?php echo $thong_bao; ?>
                     </div>
                 <?php } ?>
                 <form action="" method="post">
-                    <div class="nhom-input">
+                    <div class="nhom_input">
                         <label>Tên đăng nhập:</label>
                         <input type="text" name="username" placeholder="Nhập Username..." required>
                     </div>
-                    <div class="nhom-input">
+                    <div class="nhom_input">
                         <label>Mật Khẩu:</label>
                         <input type="password" name="password" placeholder="Nhập mật khẩu..." required>
                     </div>
-                    <button class="nut-dang-nhap" type="submit" name="btn-login">Đăng Nhập</button>
+                    <button class="nut_dang_nhap" type="submit" name="btn-login">Đăng Nhập</button>
                 </form>
             </div>
         </div>

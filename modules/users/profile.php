@@ -33,21 +33,21 @@ unset($sql, $sql2);
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
 <style>
-    .khung-profile {
+    .khung_profile {
         max-width: 650px;
         background-color: #ffffff;
         border-radius: 8px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         overflow: hidden;
     }
-    .khung-profile-header {
+    .khung_profile_header {
         display: flex;
         align-items: center;
         gap: 16px;
         padding: 24px 20px;
         border-bottom: 1px solid #dee2e6;
     }
-    .anh-dai-dien {
+    .anh_dai_dien {
         width: 64px;
         height: 64px;
         border-radius: 50%;
@@ -59,34 +59,34 @@ unset($sql, $sql2);
         font-size: 28px;
         font-weight: 700;
     }
-    .ten-nguoi-dung {
+    .ten_nguoi_dung {
         margin: 0;
         font-size: 20px;
         font-weight: 700;
         color: #2c4057;
     }
-    .ten-dang-nhap {
+    .ten_dang_nhap {
         margin: 4px 0 0 0;
         color: #6c757d;
         font-size: 14px;
     }
-    .khung-profile-body {
+    .khung_profile_body {
         padding: 10px 20px 20px;
     }
-    .dong-thong-tin {
+    .dong_thong_tin {
         display: flex;
         padding: 14px 0;
         border-bottom: 1px solid #edf0f4;
     }
-    .dong-thong-tin:last-child {
+    .dong_thong_tin:last-child {
         border-bottom: none;
     }
-    .nhan-thong-tin {
+    .nhan_thong_tin {
         width: 180px;
         font-weight: 600;
         color: #526477;
     }
-    .gia-tri-thong-tin {
+    .gia_tri_thong_tin {
         flex: 1;
         color: #2c4057;
     }
@@ -97,19 +97,19 @@ unset($sql, $sql2);
         font-weight: 600;
         border-radius: 5px;
     }
-    .nhan-quyen {
+    .nhan_quyen {
         background-color: #0dcaf0;
         color: #000000;
     }
-    .nhan-xanh {
+    .nhan_xanh {
         background-color: #198754;
         color: #ffffff;
     }
-    .nhan-do {
+    .nhan_do {
         background-color: #dc3545;
         color: #ffffff;
     }
-    .hang-nut {
+    .hang_nut {
         display: flex;
         gap: 8px;
         padding: 0 20px 20px;
@@ -123,11 +123,11 @@ unset($sql, $sql2);
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-cap-nhat {
+    .nut_cap_nhat {
         background-color: #0d6efd;
         color: #ffffff;
     }
-    .nut-cap-nhat:hover {
+    .nut_cap_nhat:hover {
         background-color: #0b5ed7;
     }
 </style>
@@ -145,48 +145,48 @@ unset($sql, $sql2);
     </div>
 
     <?php
-    $chu_cai = htmlspecialchars(mb_strtoupper(mb_substr($user['name'], 0, 1)));
+    $chu_cai = mb_strtoupper(mb_substr($user['name'], 0, 1));
     if ($group) {
-        $nhom_quyen = htmlspecialchars($group['group_name']);
+        $nhom_quyen = $group['group_name'];
     } else {
         $nhom_quyen = 'Cấp ' . $user['user_level'];
     }
     if ($user['status'] == 1) {
-        $trang_thai = "<span class = 'nhan nhan-xanh'>Hoạt động</span>";
+        $trang_thai = "<span class = 'nhan nhan_xanh'>Hoạt động</span>";
     } else {
-        $trang_thai = "<span class = 'nhan nhan-do'>Bị khóa</span>";
+        $trang_thai = "<span class = 'nhan nhan_do'>Bị khóa</span>";
     }
 
     echo "
-    <div class = 'khung-profile'>
-        <div class = 'khung-profile-header'>
-            <div class = 'anh-dai-dien'>$chu_cai</div>
+    <div class = 'khung_profile'>
+        <div class = 'khung_profile_header'>
+            <div class = 'anh_dai_dien'>$chu_cai</div>
             <div>
-                <p class = 'ten-nguoi-dung'>" . htmlspecialchars($user['name']) . "</p>
-                <p class = 'ten-dang-nhap'>@" . htmlspecialchars($user['username']) . "</p>
+                <p class = 'ten_nguoi_dung'>{$user['name']}</p>
+                <p class = 'ten_dang_nhap'>@{$user['username']}</p>
             </div>
         </div>
 
-        <div class = 'khung-profile-body'>
-            <div class = 'dong-thong-tin'>
-                <div class = 'nhan-thong-tin'>Mã người dùng</div>
-                <div class = 'gia-tri-thong-tin'>{$user['id']}</div>
+        <div class = 'khung_profile_body'>
+            <div class = 'dong_thong_tin'>
+                <div class = 'nhan_thong_tin'>Mã người dùng</div>
+                <div class = 'gia_tri_thong_tin'>{$user['id']}</div>
             </div>
-            <div class = 'dong-thong-tin'>
-                <div class = 'nhan-thong-tin'>Họ và tên</div>
-                <div class = 'gia-tri-thong-tin'>" . htmlspecialchars($user['name']) . "</div>
+            <div class = 'dong_thong_tin'>
+                <div class = 'nhan_thong_tin'>Họ và tên</div>
+                <div class = 'gia_tri_thong_tin'>{$user['name']}</div>
             </div>
-            <div class = 'dong-thong-tin'>
-                <div class = 'nhan-thong-tin'>Tên đăng nhập</div>
-                <div class = 'gia-tri-thong-tin'>" . htmlspecialchars($user['username']) . "</div>
+            <div class = 'dong_thong_tin'>
+                <div class = 'nhan_thong_tin'>Tên đăng nhập</div>
+                <div class = 'gia_tri_thong_tin'>{$user['username']}</div>
             </div>
-            <div class = 'dong-thong-tin'>
-                <div class = 'nhan-thong-tin'>Nhóm quyền</div>
-                <div class = 'gia-tri-thong-tin'><span class = 'nhan nhan-quyen'>$nhom_quyen</span></div>
+            <div class = 'dong_thong_tin'>
+                <div class = 'nhan_thong_tin'>Nhóm quyền</div>
+                <div class = 'gia_tri_thong_tin'><span class = 'nhan nhan_quyen'>$nhom_quyen</span></div>
             </div>
-            <div class = 'dong-thong-tin'>
-                <div class = 'nhan-thong-tin'>Trạng thái</div>
-                <div class = 'gia-tri-thong-tin'>$trang_thai</div>
+            <div class = 'dong_thong_tin'>
+                <div class = 'nhan_thong_tin'>Trạng thái</div>
+                <div class = 'gia_tri_thong_tin'>$trang_thai</div>
             </div>
         </div>
     </div>";
