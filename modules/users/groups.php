@@ -14,49 +14,49 @@ $result = mysqli_query($con, $sql);
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
 <style>
-    .khung-card {
+    .khung_card {
         background-color: #ffffff;
         border-radius: 8px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         overflow: hidden;
     }
-    .khung-header {
+    .khung_header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 16px 20px;
         border-bottom: 1px solid #dee2e6;
     }
-    .khung-header h5 {
+    .khung_header h5 {
         margin: 0;
         font-size: 18px;
         font-weight: 700;
     }
-    .khung-bang {
+    .khung_bang {
         overflow-x: auto;
     }
-    .bang-du-lieu {
+    .bang_du_lieu {
         width: 100%;
         border-collapse: collapse;
     }
-    .bang-du-lieu th,
-    .bang-du-lieu td {
+    .bang_du_lieu th,
+    .bang_du_lieu td {
         border: 1px solid #dee2e6;
         padding: 10px 12px;
         vertical-align: middle;
     }
-    .bang-du-lieu thead th {
+    .bang_du_lieu thead th {
         background-color: #f8f9fa;
         text-align: center;
         font-weight: 600;
     }
-    .bang-du-lieu tbody tr:hover {
+    .bang_du_lieu tbody tr:hover {
         background-color: #f5f5f5;
     }
-    .can-giua {
+    .can_giua {
         text-align: center;
     }
-    .trong-du-lieu {
+    .trong_du_lieu {
         text-align: center;
         padding: 24px;
         color: #6c757d;
@@ -69,10 +69,10 @@ $result = mysqli_query($con, $sql);
         border-radius: 5px;
         color: #ffffff;
     }
-    .nhan-xanh {
+    .nhan_xanh {
         background-color: #198754;
     }
-    .nhan-do {
+    .nhan_do {
         background-color: #dc3545;
     }
     .nut {
@@ -83,25 +83,25 @@ $result = mysqli_query($con, $sql);
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-them {
+    .nut_them {
         background-color: #0d6efd;
         color: #ffffff;
     }
-    .nut-them:hover {
+    .nut_them:hover {
         background-color: #0b5ed7;
     }
-    .nut-sua {
+    .nut_sua {
         background-color: #ffc107;
         color: #000000;
     }
-    .nut-sua:hover {
+    .nut_sua:hover {
         background-color: #ffca2c;
     }
-    .nut-xoa {
+    .nut_xoa {
         background-color: #dc3545;
         color: #ffffff;
     }
-    .nut-xoa:hover {
+    .nut_xoa:hover {
         background-color: #bb2d3b;
     }
 </style>
@@ -118,14 +118,14 @@ $result = mysqli_query($con, $sql);
         </div>
     </div>
 
-    <div class="khung-card">
-        <div class="khung-header">
+    <div class="khung_card">
+        <div class="khung_header">
             <h5>NHÓM NGƯỜI DÙNG</h5>
-            <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=add_group" class="nut nut-them">+ Thêm nhóm mới</a>
+            <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=add_group" class="nut nut_them">+ Thêm nhóm mới</a>
         </div>
 
-        <div class="khung-bang">
-            <table class="bang-du-lieu">
+        <div class="khung_bang">
+            <table class="bang_du_lieu">
                 <thead>
                     <tr>
                         <th style="width: 60px;">#</th>
@@ -142,22 +142,22 @@ $result = mysqli_query($con, $sql);
                         while ($row = mysqli_fetch_assoc($result)) {
                     ?>
                             <tr>
-                                <td class="can-giua"><?php echo $stt++; ?></td>
+                                <td class="can_giua"><?php echo $stt++; ?></td>
                                 <td><?php echo htmlspecialchars($row['group_name']); ?></td>
-                                <td class="can-giua"><?php echo $row['group_level']; ?></td>
-                                <td class="can-giua">
+                                <td class="can_giua"><?php echo $row['group_level']; ?></td>
+                                <td class="can_giua">
                                     <?php
                                     if ($row['group_status'] == 1) {
-                                        echo '<span class="nhan nhan-xanh">Hoạt động</span>';
+                                        echo '<span class="nhan nhan_xanh">Hoạt động</span>';
                                     } else {
-                                        echo '<span class="nhan nhan-do">Không hoạt động</span>';
+                                        echo '<span class="nhan nhan_do">Không hoạt động</span>';
                                     }
                                     ?>
                                 </td>
-                                <td class="can-giua">
-                                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_group&id=<?php echo $row['id']; ?>" class="nut nut-sua">Sửa</a>
+                                <td class="can_giua">
+                                    <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_group&id=<?php echo $row['id']; ?>" class="nut nut_sua">Sửa</a>
                                     <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=delete_group&id=<?php echo $row['id']; ?>"
-                                       class="nut nut-xoa"
+                                       class="nut nut_xoa"
                                        onclick="return confirm('Bạn có chắc chắn muốn xóa nhóm này?');">Xóa</a>
                                 </td>
                             </tr>
@@ -166,7 +166,7 @@ $result = mysqli_query($con, $sql);
                     } else {
                     ?>
                         <tr>
-                            <td colspan="5" class="trong-du-lieu">
+                            <td colspan="5" class="trong_du_lieu">
                                 Chưa có dữ liệu nhóm người dùng.
                             </td>
                         </tr>

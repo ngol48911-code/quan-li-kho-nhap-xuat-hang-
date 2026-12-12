@@ -2,7 +2,7 @@
 <div class="dashboard-intro">
     <h2>
         <span class="intro-icon">📦</span>
-        Hệ thống Quản lý Kho hàng Lộc Phụ Hồ
+        Quản lý kho hàng HUMG
     </h2>
 
     <p>
