@@ -34,39 +34,48 @@ unset($sql, $sql2);
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
 
 <style>
-    .khung-form {
+    .tieude{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #cccccc;
+    }
+    .duongdan{ color: #6c757d; }
+
+    .khung_form {
         max-width: 550px;
         background-color: #ffffff;
         border-radius: 8px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
-    .khung-form-header {
+    .khung_form_header {
         padding: 16px 20px;
         border-bottom: 1px solid #dee2e6;
     }
-    .khung-form-header h5 {
+    .khung_form_header h5 {
         margin: 0;
         font-size: 18px;
         font-weight: 700;
     }
-    .khung-form-body {
+    .khung_form_body {
         padding: 20px;
     }
-    .thong-bao {
+    .thong_bao {
         background-color: #d1e7dd;
         color: #0f5132;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;
     }
-    .nhom-input {
+    .nhom_input {
         margin-bottom: 16px;
     }
-    .nhom-input label {
+    .nhom_input label {
         display: block;
         margin-bottom: 6px;
     }
-    .o-nhap {
+    .o_nhap {
         width: 100%;
         box-sizing: border-box;
         padding: 8px 12px;
@@ -83,16 +92,16 @@ unset($sql, $sql2);
         text-decoration: none;
         cursor: pointer;
     }
-    .nut-cap-nhat { background-color: #ffc107; color: #000000; }
-    .nut-quay-lai { background-color: #6c757d; color: #ffffff; }
+    .nut_cap_nhat { background-color: #ffc107; color: #000000; }
+    .nut_quay_lai { background-color: #6c757d; color: #ffffff; }
 </style>
 
 <div class="main-content">
     <?php include __DIR__ . '/../../layout/topbar.php'; ?>
 
-    <div class="dashboard-heading">
+    <div class="tieude">
         <h2>Cập Nhật Danh Mục</h2>
-        <div class="breadcrumb">
+        <div class="duongdan">
             <span>Trang chủ</span>
             <span>/</span>
             <span>Danh mục sản phẩm</span>
@@ -101,32 +110,32 @@ unset($sql, $sql2);
         </div>
     </div>
 
-    <div class="khung-form">
-        <div class="khung-form-header">
+    <div class="khung_form">
+        <div class="khung_form_header">
             <h5>CẬP NHẬT THÔNG TIN DANH MỤC</h5>
         </div>
 
-        <div class="khung-form-body">
+        <div class="khung_form_body">
             <?php
-            if ($thong_bao != "") { echo "<div class = 'thong-bao'>$thong_bao</div>"; }
+            if ($thong_bao != "") { echo "<div class = 'thong_bao'>$thong_bao</div>"; }
 
             if($row){
                 echo "
                 <form action = '' method = 'POST'>
-                    <div class = 'nhom-input'>
+                    <div class = 'nhom_input'>
                         <label>ID</label>
-                        <input type = text value = '{$row['id']}' readonly name = 'id' class = 'o-nhap'>
+                        <input type = text value = '{$row['id']}' readonly name = 'id' class = 'o_nhap'>
                     </div>
-                    <div class = 'nhom-input'>
+                    <div class = 'nhom_input'>
                         <label>Tên danh mục</label>
-                        <input type = text value = '{$row['name']}' name = 'name' class = 'o-nhap' required>
+                        <input type = text value = '{$row['name']}' name = 'name' class = 'o_nhap' required>
                     </div>
-                    <input type = submit value = 'Sửa' name = 'updated' class = 'nut nut-cap-nhat'>
-                    <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories' class = 'nut nut-quay-lai'>Quay lại</a>
+                    <input type = submit value = 'Sửa' name = 'updated' class = 'nut nut_cap_nhat'>
+                    <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories' class = 'nut nut_quay_lai'>Quay lại</a>
                 </form>";
             }else{
                 echo "<p>Không tìm thấy danh mục!</p>
-                      <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories' class = 'nut nut-quay-lai'>Quay lại</a>";
+                      <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=categories' class = 'nut nut_quay_lai'>Quay lại</a>";
             }
             ?>
         </div>
