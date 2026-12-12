@@ -1,4 +1,3 @@
-
 <?php
 require_once(__DIR__ . '/../../includes/load.php');
 page_require_level(1);
@@ -24,6 +23,10 @@ if (!$product) {
     die("Không tìm thấy sản phẩm!");
 }
 
+// Lấy danh sách danh mục và ảnh
+$categories = mysqli_query($con, "SELECT * FROM categories");
+$medias = mysqli_query($con, "SELECT * FROM media ORDER BY id DESC");
+
 // Cập nhật sản phẩm
 if (isset($_POST['edit_product'])) {
     $name = trim($_POST['name']);
@@ -31,29 +34,39 @@ if (isset($_POST['edit_product'])) {
     $buy_price = (float)$_POST['buy_price'];
     $sale_price = (float)$_POST['sale_price'];
     $categorie_id = (int)$_POST['categorie_id'];
+    $media_id = (int)$_POST['media_id'];
 
-    if ($name == '' || $quantity < 0 || $buy_price < 0 || $sale_price <= 0 || $categorie_id <= 0) {
+    if (
+        $name == '' ||
+        $quantity < 0 ||
+        $buy_price < 0 ||
+        $sale_price <= 0 ||
+        $categorie_id <= 0 ||
+        $media_id <= 0
+    ) {
         $error = "Vui lòng nhập đầy đủ và chính xác thông tin!";
     } else {
         $sql = "UPDATE products
                 SET name = ?, quantity = ?, buy_price = ?,
-                    sale_price = ?, categorie_id = ?
+                    sale_price = ?, categorie_id = ?, media_id = ?
                 WHERE id = ?";
 
         $stmt_update = mysqli_prepare($con, $sql);
 
         mysqli_stmt_bind_param(
             $stmt_update,
-            "siddii",
+            "siddiii",
             $name,
             $quantity,
             $buy_price,
             $sale_price,
             $categorie_id,
+            $media_id,
             $id
         );
 
         if (mysqli_stmt_execute($stmt_update)) {
+            mysqli_stmt_close($stmt_update);
             header("Location: index.php?page=products");
             exit();
         } else {
@@ -63,9 +76,6 @@ if (isset($_POST['edit_product'])) {
         mysqli_stmt_close($stmt_update);
     }
 }
-
-// Lấy danh sách danh mục
-$categories = mysqli_query($con, "SELECT * FROM categories");
 ?>
 
 <?php include_once(__DIR__ . '/../../layout/header.php'); ?>
@@ -73,10 +83,8 @@ $categories = mysqli_query($con, "SELECT * FROM categories");
 
 <div class="main-content">
 
-    <!-- TOPBAR -->
     <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
 
-    <!-- PAGE TITLE -->
     <div class="dashboard-heading">
         <h2>Sửa sản phẩm</h2>
 
@@ -130,6 +138,34 @@ $categories = mysqli_query($con, "SELECT * FROM categories");
                         </select>
                     </div>
 
+                    <!-- Chọn ảnh sản phẩm -->
+                    <div class="mb-3">
+                        <label class="form-label">Ảnh sản phẩm</label>
+
+                        <select name="media_id" id="media_id" class="form-select" required>
+                            <option value="">-- Chọn ảnh sản phẩm --</option>
+
+                            <?php while ($media = mysqli_fetch_assoc($medias)) { ?>
+                                <?php
+                                $selected_media = $_POST['media_id'] ?? $product['media_id'];
+                                ?>
+
+                                <option value="<?php echo $media['id']; ?>"
+                                    data-image="/quan-li-kho-nhap-xuat-hang-/uploads/products/<?php echo rawurlencode($media['file_name']); ?>"
+                                    <?php if ($selected_media == $media['id']) echo 'selected'; ?>>
+                                    <?php echo htmlspecialchars($media['file_name']); ?>
+                                </option>
+                            <?php } ?>
+                        </select>
+
+                        <div style="margin-top: 15px;">
+                            <img id="preview_image"
+                                 src=""
+                                 alt="Ảnh sản phẩm"
+                                 style="display:none; width:150px; height:150px; object-fit:contain; border:1px solid #ddd; padding:5px;">
+                        </div>
+                    </div>
+
                     <div class="mb-3">
                         <label class="form-label">Giá mua</label>
                         <input type="number"
@@ -176,12 +212,37 @@ $categories = mysqli_query($con, "SELECT * FROM categories");
         </div>
 
     </div>
-
 </div>
+
+<script>
+document.getElementById('media_id').addEventListener('change', function () {
+    const selectedOption = this.options[this.selectedIndex];
+    const image = selectedOption.getAttribute('data-image');
+    const preview = document.getElementById('preview_image');
+
+    if (image) {
+        preview.src = image;
+        preview.style.display = 'block';
+    } else {
+        preview.src = '';
+        preview.style.display = 'none';
+    }
+});
+
+// Hiển thị ảnh hiện tại khi mở trang
+document.getElementById('media_id').dispatchEvent(new Event('change'));
+</script>
 
 <?php include_once(__DIR__ . '/../../layout/footer.php'); ?>
 
 <?php
-mysqli_free_result($categories);
+if ($categories) {
+    mysqli_free_result($categories);
+}
+
+if ($medias) {
+    mysqli_free_result($medias);
+}
+
 mysqli_stmt_close($stmt);
 ?>

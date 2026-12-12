@@ -1,11 +1,16 @@
-
 <?php
 require_once(__DIR__ . '/../../includes/load.php');
 page_require_level(1);
 
-$sql = "SELECT products.*, categories.name AS category_name
+// Lấy sản phẩm, danh mục và ảnh tương ứng
+$sql = "SELECT products.*,
+               categories.name AS category_name,
+               media.file_name
         FROM products
-        LEFT JOIN categories ON products.categorie_id = categories.id
+        LEFT JOIN categories
+            ON products.categorie_id = categories.id
+        LEFT JOIN media
+            ON products.media_id = media.id
         ORDER BY products.id DESC";
 
 $result = mysqli_query($con, $sql);
@@ -20,10 +25,8 @@ if (!$result) {
 
 <div class="main-content">
 
-    <!-- TOPBAR -->
     <?php include_once(__DIR__ . '/../../layout/topbar.php'); ?>
 
-    <!-- PAGE TITLE -->
     <div class="dashboard-heading">
         <h2>Quản lý sản phẩm</h2>
 
@@ -34,7 +37,6 @@ if (!$result) {
         </div>
     </div>
 
-    <!-- PRODUCT TABLE -->
     <div class="container-fluid p-4">
 
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -54,6 +56,7 @@ if (!$result) {
                         <thead class="table-light">
                             <tr>
                                 <th>Mã SP</th>
+                                <th>Ảnh</th>
                                 <th>Tên sản phẩm</th>
                                 <th>Danh mục</th>
                                 <th>Giá mua</th>
@@ -68,8 +71,18 @@ if (!$result) {
                             <?php if (mysqli_num_rows($result) > 0) { ?>
 
                                 <?php while ($product = mysqli_fetch_assoc($result)) { ?>
+
                                     <tr>
-                                        <td><?php echo $product['id']; ?></td>
+                                        <td>
+                                            <?php echo $product['id']; ?>
+                                        </td>
+
+                                        <td>
+                                            <img
+                                                src="/quan-li-kho-nhap-xuat-hang-/uploads/products/<?php echo htmlspecialchars($product['file_name'] ?: 'no_image.jpg'); ?>"
+                                                alt="Ảnh sản phẩm"
+                                                style="width:65px; height:65px; object-fit:cover; border-radius:6px;">
+                                        </td>
 
                                         <td>
                                             <?php echo htmlspecialchars($product['name']); ?>
@@ -87,7 +100,9 @@ if (!$result) {
                                             <?php echo number_format($product['sale_price']); ?> đ
                                         </td>
 
-                                        <td><?php echo $product['quantity']; ?></td>
+                                        <td>
+                                            <?php echo $product['quantity']; ?>
+                                        </td>
 
                                         <td>
                                             <?php if ($product['quantity'] <= 0) { ?>
@@ -110,12 +125,13 @@ if (!$result) {
                                             </a>
                                         </td>
                                     </tr>
+
                                 <?php } ?>
 
                             <?php } else { ?>
 
                                 <tr>
-                                    <td colspan="8" class="text-center">
+                                    <td colspan="9" class="text-center">
                                         Chưa có sản phẩm nào!
                                     </td>
                                 </tr>
