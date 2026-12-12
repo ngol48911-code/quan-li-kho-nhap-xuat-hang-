@@ -1,3 +1,14 @@
+<?php
+require_once(__DIR__ . '/../../includes/load.php');
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit();
+}
+if ($_SESSION['user_level'] != 1 && $_SESSION['user_level'] != 3) {
+    header("Location: index.php?page=dashboard");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -74,12 +85,6 @@
     </style>
 </head>
 <body>
-    <?php
-    require_once(__DIR__ . '/../../includes/load.php');
-    if (!isset($_SESSION['user_id'])) {
-        header("Location: index.php");
-        exit();
-    }?>
     <?php include_once(__DIR__ . '/../../layout/header.php'); ?>
     <?php include_once(__DIR__ . '/../../layout/sidebar.php'); ?>
     <div class="main-content">
