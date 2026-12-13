@@ -20,15 +20,12 @@ if(isset($_POST['btn_add_group'])){
             $thong_bao = "Tên nhóm hoặc cấp độ này đã tồn tại!";
         }else{
             $sql_insert = "INSERT INTO user_groups (group_name, group_level, group_status) VALUES ('$group_name', $group_level, $group_status)";
-            if(mysqli_query($con, $sql_insert)){
-                echo "<script>
-                alert('Thêm nhóm người dùng thành công!');
-                window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=groups';
-                </script>";
-                  exit();
-            }else{
+            if (mysqli_query($con, $sql_insert)) {
+                header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=groups', true, 303);
+                exit();
+            } else {
                 $thong_bao = "Lỗi khi thêm: " . mysqli_error($con);
-            }
+                    }
     
         }
     }

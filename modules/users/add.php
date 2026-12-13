@@ -30,14 +30,11 @@ if (isset($_POST['btn_add_user'])) {
                            VALUES ('$name', '$username', '$password', $user_level, $status)";
 
             if (mysqli_query($con, $sql_insert)) {
-                echo "<script>
-                        alert('Thêm người dùng thành công!');
-                        window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=users';
-                      </script>";
-                exit();
+                header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=users');
+                exit;
             } else {
                 $thong_bao = "Lỗi khi thêm: " . mysqli_error($con);
-            }
+                    }
         }
     }
 }

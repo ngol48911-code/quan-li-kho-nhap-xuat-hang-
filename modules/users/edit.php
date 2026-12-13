@@ -1,67 +1,50 @@
 <?php
 include_once __DIR__ . '/../../includes/load.php';
-
 if (!isset($_SESSION['user_id'])) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
 }
-
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-
-// Lấy thông tin người dùng cần sửa
+$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 $sql_find = "SELECT * FROM users WHERE id = $id";
 $res_find = mysqli_query($con, $sql_find);
 $user = mysqli_fetch_assoc($res_find);
-
 if (!$user) {
-    echo "<script>
-            alert('Không tìm thấy người dùng!');
-            window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=users';
-          </script>";
+    header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=users');
     exit();
 }
-
-// Lấy danh sách nhóm quyền
 $sql_groups = "SELECT * FROM user_groups ORDER BY group_level ASC";
 $res_groups = mysqli_query($con, $sql_groups);
-
 $thong_bao = "";
-
 if (isset($_POST['btn_edit_user'])) {
-    $name       = trim($_POST['name']);
-    $username   = trim($_POST['username']);
-    $password   = trim($_POST['password']);
-    $user_level = (int)$_POST['user_level'];
-    $status     = (int)$_POST['status'];
-
+    $name = trim($_POST['name']);
+    $username = trim($_POST['username']);
+    $password = trim($_POST['password']);
+    $user_level = (int) $_POST['user_level'];
+    $status = (int) $_POST['status'];
     if ($name == "" || $username == "") {
         $thong_bao = "Vui lòng nhập đầy đủ họ tên và tên đăng nhập!";
     } else {
-        // Kiểm tra trùng tên đăng nhập với người khác (id != $id)
         $sql_check = "SELECT * FROM users WHERE username = '$username' AND id != $id";
         $res_check = mysqli_query($con, $sql_check);
-
         if (mysqli_num_rows($res_check) > 0) {
             $thong_bao = "Tên đăng nhập này đã thuộc về người dùng khác!";
         } else {
-            // Nếu có nhập mật khẩu mới thì cập nhật, để trống thì giữ nguyên mật khẩu cũ
             if ($password != "") {
-                $sql_update = "UPDATE users 
-                               SET name = '$name', 
-                                   username = '$username', 
-                                   password = '$password', 
-                                   user_level = $user_level, 
-                                   status = $status 
+                $sql_update = "UPDATE users
+                               SET name = '$name',
+                                   username = '$username',
+                                   password = '$password',
+                                   user_level = $user_level,
+                                   status = $status
                                WHERE id = $id";
             } else {
-                $sql_update = "UPDATE users 
-                               SET name = '$name', 
-                                   username = '$username', 
-                                   user_level = $user_level, 
-                                   status = $status 
+                $sql_update = "UPDATE users
+                               SET name = '$name',
+                                   username = '$username',
+                                   user_level = $user_level,
+                                   status = $status
                                WHERE id = $id";
             }
-
             if (mysqli_query($con, $sql_update)) {
                 echo "<script>
                         alert('Cập nhật người dùng thành công!');
@@ -75,10 +58,8 @@ if (isset($_POST['btn_edit_user'])) {
     }
 }
 ?>
-
 <?php include __DIR__ . '/../../layout/header.php'; ?>
 <?php include __DIR__ . '/../../layout/sidebar.php'; ?>
-
 <style>
     .khung_form {
         max-width: 550px;
@@ -156,10 +137,8 @@ if (isset($_POST['btn_edit_user'])) {
         background-color: #5c636a;
     }
 </style>
-
 <div class="main-content">
     <?php include __DIR__ . '/../../layout/topbar.php'; ?>
-
     <div class="dashboard-heading">
         <h2>Cập Nhật Người Dùng</h2>
         <div class="breadcrumb">
@@ -170,33 +149,27 @@ if (isset($_POST['btn_edit_user'])) {
             <span>Chỉnh sửa</span>
         </div>
     </div>
-
     <div class="khung_form">
         <div class="khung_form_header">
             <h5>CẬP NHẬT THÔNG TIN NGƯỜI DÙNG</h5>
         </div>
-
         <div class="khung_form_body">
             <?php if ($thong_bao != "") { ?>
                 <div class="loi_thong_bao"><?php echo $thong_bao; ?></div>
             <?php } ?>
-
             <form action="" method="POST">
                 <div class="nhom_input">
                     <label>Họ và tên</label>
                     <input type="text" name="name" class="o_nhap" value="<?php echo $user['name']; ?>" required>
                 </div>
-
                 <div class="nhom_input">
                     <label>Tên đăng nhập</label>
                     <input type="text" name="username" class="o_nhap" value="<?php echo $user['username']; ?>" required>
                 </div>
-
                 <div class="nhom_input">
                     <label>Mật khẩu mới (để trống nếu không đổi)</label>
                     <input type="password" name="password" class="o_nhap" placeholder="Nhập mật khẩu mới nếu muốn đổi...">
                 </div>
-
                 <div class="nhom_input">
                     <label>Nhóm quyền</label>
                     <select name="user_level" class="o_nhap" required>
@@ -207,7 +180,6 @@ if (isset($_POST['btn_edit_user'])) {
                         <?php } ?>
                     </select>
                 </div>
-
                 <div class="nhom_input">
                     <label>Trạng thái</label>
                     <select name="status" class="o_nhap">
@@ -215,7 +187,6 @@ if (isset($_POST['btn_edit_user'])) {
                         <option value="0" <?php if ($user['status'] == 0) echo 'selected'; ?>>Bị khóa</option>
                     </select>
                 </div>
-
                 <div class="hang_nut">
                     <button type="submit" name="btn_edit_user" class="nut nut_cap_nhat">Cập nhật</button>
                     <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=users" class="nut nut_quay_lai">Quay lại</a>
@@ -224,5 +195,4 @@ if (isset($_POST['btn_edit_user'])) {
         </div>
     </div>
 </div>
-
 <?php include __DIR__ . '/../../layout/footer.php'; ?>
