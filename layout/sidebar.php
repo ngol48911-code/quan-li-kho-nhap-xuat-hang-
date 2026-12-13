@@ -5,7 +5,6 @@
     </div>
 
     <?php
-    // Kiểm tra quyền tài khoản để hiển thị menu tương ứng
     if (isset($_SESSION['user_level']) && $_SESSION['user_level'] == 2) {
         include 'special_menu.php';
     } elseif (isset($_SESSION['user_level']) && $_SESSION['user_level'] == 3) {

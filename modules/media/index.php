@@ -1,7 +1,6 @@
 <?php
 include_once __DIR__ . '/../../includes/load.php';
 
-// Kiểm tra đăng nhập và quyền (chỉ Admin 1 và Special 2 được vào)
 if (!isset($_SESSION['user_id'])) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
@@ -13,12 +12,10 @@ if ($_SESSION['user_level'] != 1 && $_SESSION['user_level'] != 2) {
 
 $thong_bao = "";
 
-// Xử lý sửa tên ảnh
 if (isset($_POST['btn_sua'])) {
     $id = (int)$_POST['id'];
     $ten_moi = trim($_POST['ten_moi']);
 
-    // Lấy tên file cũ từ CSDL (không lấy từ form)
     $sql_cu = "SELECT file_name FROM media WHERE id = $id";
     $res_cu = mysqli_query($con, $sql_cu);
     $row_cu = mysqli_fetch_assoc($res_cu);
@@ -34,7 +31,6 @@ if (isset($_POST['btn_sua'])) {
     }
 }
 
-// Hiện thông báo sau khi thêm hoặc xóa
 if (isset($_GET['tb'])) {
     if ($_GET['tb'] == 'them_ok') {
         $thong_bao = "<div class='media-alert media-alert-ok'>Tải ảnh lên thành công!</div>";
@@ -45,7 +41,6 @@ if (isset($_GET['tb'])) {
     }
 }
 
-// Lấy thông tin ảnh cần sửa khi bấm nút Sửa
 $anh_sua = null;
 if (isset($_GET['edit_id'])) {
     $edit_id = (int)$_GET['edit_id'];
@@ -53,7 +48,6 @@ if (isset($_GET['edit_id'])) {
     $anh_sua = mysqli_fetch_assoc($res_edit);
 }
 
-// Lấy danh sách ảnh từ CSDL
 $sql = "SELECT * FROM media ORDER BY id DESC";
 $result = mysqli_query($con, $sql);
 ?>
