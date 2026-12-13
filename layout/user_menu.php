@@ -24,19 +24,4 @@ $page = isset($_GET['page']) ? $_GET['page'] : '';
         </ul>
     </li>
 
-<<<<<<< HEAD
-    <li>
-        <a href="javascript:void(0)" onclick="this.nextElementSibling.classList.toggle('open')">
-            <span class="menu-icon"><img src="/quan-li-kho-nhap-xuat-hang-/assets/images/report.png" width="16" height="16" alt=""></span>
-            <span>Báo cáo bán hàng</span>
-            <span class="arrow">▾</span>
-        </a>
-        <ul class="submenu">
-            <li><a href="/quan-li-kho-nhap-xuat-hang-/modules/sales/sales_report.php">• Doanh số theo ngày</a></li>
-            <li><a href="/quan-li-kho-nhap-xuat-hang-/modules/sales/monthly_sales.php">• Doanh số theo tháng</a></li>
-            <li><a href="/quan-li-kho-nhap-xuat-hang-/modules/sales/daily_sales.php">• Doanh số hàng ngày</a></li>
-        </ul>
-    </li>
-=======
->>>>>>> c86b2cb9623208376cd9161d2c2bf013023cfd99
 </ul>
