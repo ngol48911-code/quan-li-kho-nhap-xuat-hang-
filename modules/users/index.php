@@ -5,8 +5,6 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
 }
-
-// Lấy danh sách người dùng kèm tên nhóm quyền
 $sql = "SELECT users.*, user_groups.group_name 
         FROM users 
         LEFT JOIN user_groups ON users.user_level = user_groups.group_level 

@@ -13,11 +13,8 @@ $sql_find = "SELECT * FROM user_groups WHERE id = $id";
 $res_find = mysqli_query($con, $sql_find);
 $group = mysqli_fetch_assoc($res_find);
 if (!$group) {
-    echo "<script>
-            alert('Không tìm thấy nhóm người dùng');
-            window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=groups';
-          </script>";
-    exit();
+    header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=groups');
+    exit;
 }
 $thong_bao = "";
 if (isset($_POST['btn_update_group'])) {
@@ -42,14 +39,11 @@ if (isset($_POST['btn_update_group'])) {
                                group_status = $group_status 
                            WHERE id = $id";
             if (mysqli_query($con, $sql_update)) {
-                echo "<script>
-                        alert('Cập nhật nhóm người dùng thành công');
-                        window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=groups';
-                      </script>";
-                exit();
+                header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=groups');
+                exit;
             } else {
-                $thong_bao = "Lỗi cập nhật: " . mysqli_error($con);
-            }
+                 $thong_bao = "Lỗi cập nhật: " . mysqli_error($con);
+                    }
         }
     }
 }
