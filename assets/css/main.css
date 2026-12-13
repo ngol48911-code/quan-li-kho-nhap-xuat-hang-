@@ -76,6 +76,10 @@ body {
     opacity: 0.85;
 }
 
+.menu-icon img {
+    display: block;
+}
+
 .arrow {
     margin-left: auto;
     font-size: 11px;
@@ -522,4 +526,9 @@ body {
     object-fit: cover;
     border-radius: 6px;
     border: 1px solid #ddd;
+}
+
+.media-table-wrap {
+    width: 100%;
+    overflow-x: auto;
 }
