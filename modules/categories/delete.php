@@ -6,10 +6,8 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-//XOÁ BẢN GHI
 $id = isset($_GET['id']) ? $_GET['id'] : 0;
 $sql3 = "DELETE FROM categories WHERE id = '$id'";
-//echo $sql3;
 mysqli_query($con,$sql3);
 unset($sql3);
 

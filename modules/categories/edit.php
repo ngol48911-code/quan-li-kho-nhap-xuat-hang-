@@ -6,8 +6,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-//UPDATE CSDL
-//Bước 1: Lấy id danh mục cần sửa
 $id = isset($_GET['id']) ? $_GET['id'] : 0;
 $thong_bao = "";
 
@@ -22,11 +20,10 @@ if(isset($_POST['updated'])){
     }
 }
 
-//Lấy dữ liệu hiện tại để đổ vào form
 $sql = "SELECT * FROM categories WHERE id = '$id'";
 $result = mysqli_query($con,$sql);
 $row = mysqli_fetch_array($result);
-//Bước 4: Xoá các biến có liên quan
+
 unset($sql, $sql2);
 ?>
 

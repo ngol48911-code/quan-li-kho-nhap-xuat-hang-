@@ -6,20 +6,14 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-//INSERT VÀO CSDL
-//Bước 1: Kết nối đã có sẵn ($con trong load.php)
 $thong_bao = "";
 if(isset($_POST['insert']) && isset($_POST['name'])){
     $name = trim($_POST['name']);
-    //Bước 2: Tạo truy vấn và thực hiện truy vấn
     $sql2 = "INSERT INTO categories(name) VALUES ('$name')";
-    //echo $sql2;
     if(mysqli_query($con,$sql2)){
-        //Bước 3: Xử lý kết quả trả về
         $thong_bao = "Thêm thành công";
     }
 }
-//Bước 4: Xoá các biến có liên quan
 unset($sql2);
 ?>
 

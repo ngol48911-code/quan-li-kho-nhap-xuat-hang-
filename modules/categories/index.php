@@ -6,14 +6,12 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-//SELECT (READ)
-//Bước 1: Lấy chuỗi tìm kiếm ($con đã được tạo trong load.php)
 if(isset($_GET['q'])){
     $q = trim($_GET['q']);
 }else{
     $q = "";
 }
-//Bước 2: Tạo truy vấn và thực hiện truy vấn
+
 $sql = "SELECT * FROM categories WHERE name LIKE '%$q%' ORDER BY id ASC";
 $result = mysqli_query($con,$sql);
 ?>
@@ -116,7 +114,6 @@ $result = mysqli_query($con,$sql);
         </div>
 
         <?php
-        //Bước 3: Xử lý kết quả trả về
         echo "<table class = 'bang_du_lieu'>
               <thead>
               <tr><th style = 'width: 60px;'>#</th><th>Tên danh mục</th><th style = 'width: 160px;'>Tùy chỉnh</th></tr>
@@ -139,7 +136,7 @@ $result = mysqli_query($con,$sql);
             echo "<tr><td colspan = '3' class = 'can_giua'>Chưa có danh mục nào.</td></tr>";
         }
         echo "</tbody></table>";
-        //Bước 4: Xoá các biến có liên quan
+
         unset($sql, $i);
         ?>
     </div>

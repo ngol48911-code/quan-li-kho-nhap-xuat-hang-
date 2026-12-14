@@ -6,7 +6,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-//Bước 1: Lấy id người dùng đang đăng nhập ($con đã được tạo trong load.php)
 $id = $_SESSION['user_id'];
 $url_profile = '/quan-li-kho-nhap-xuat-hang-/index.php?page=profile';
 $loi_thong_tin = "";
@@ -21,29 +20,23 @@ if (!$user) {
     exit();
 }
 
-//UPDATE THÔNG TIN CÁ NHÂN
 if(isset($_POST['btn_update_profile'])){
     $name = trim($_POST['name']);
     $username = trim($_POST['username']);
-    // giữ lại giá trị vừa nhập nếu có lỗi
     $user['name'] = $name;
     $user['username'] = $username;
 
     if($name == "" || $username == ""){
         $loi_thong_tin = "Vui lòng nhập đầy đủ họ tên và tên đăng nhập!";
     }else{
-        //Bước 2: Kiểm tra trùng tên đăng nhập với người khác
         $sql_check = "SELECT id FROM users WHERE username = '$username' AND id != '$id'";
         $result_check = mysqli_query($con,$sql_check);
 
         if(mysqli_num_rows($result_check) > 0){
             $loi_thong_tin = "Tên đăng nhập này đã thuộc về người dùng khác!";
         }else{
-            //Bước 3: Tạo truy vấn và thực hiện truy vấn
             $sql2 = "UPDATE users SET name = '$name', username = '$username' WHERE id = '$id'";
-            //echo $sql2;
             if(mysqli_query($con,$sql2)){
-                //Cập nhật lại session để topbar hiển thị tên mới
                 $_SESSION['name'] = $name;
                 $_SESSION['username'] = $username;
                 echo "<script>
@@ -74,7 +67,6 @@ if(isset($_POST['btn_change_password'])){
         $loi_mat_khau = "Mật khẩu mới phải khác mật khẩu hiện tại!";
     }else{
         $sql3 = "UPDATE users SET password = '$mat_khau_moi' WHERE id = '$id'";
-        //echo $sql3;
         if(mysqli_query($con,$sql3)){
             echo "<script>
                     alert('Đổi mật khẩu thành công!');
@@ -86,7 +78,6 @@ if(isset($_POST['btn_change_password'])){
         }
     }
 }
-//Bước 4: Xoá các biến có liên quan
 unset($sql, $sql2, $sql3, $sql_check);
 ?>
 
@@ -164,7 +155,6 @@ unset($sql, $sql2, $sql3, $sql_check);
         </div>
     </div>
 
-    <!-- CẬP NHẬT THÔNG TIN -->
     <div class="khung_form">
         <div class="khung_form_header">
             <h5>CẬP NHẬT THÔNG TIN CÁ NHÂN</h5>
@@ -192,7 +182,6 @@ unset($sql, $sql2, $sql3, $sql_check);
         </div>
     </div>
 
-    <!-- ĐỔI MẬT KHẨU -->
     <div class="khung_form">
         <div class="khung_form_header">
             <h5>ĐỔI MẬT KHẨU</h5>

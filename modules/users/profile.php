@@ -6,26 +6,18 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-//SELECT (READ)
-//Bước 1: Lấy id người dùng đang đăng nhập ($con đã được tạo trong load.php)
 $id = $_SESSION['user_id'];
-
-//Bước 2: Tạo truy vấn và thực hiện truy vấn lấy thông tin người dùng
 $sql = "SELECT * FROM users WHERE id = '$id'";
 $result = mysqli_query($con,$sql);
-
-//Bước 3: Xử lý kết quả trả về
 $user = mysqli_fetch_array($result);
 if (!$user) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/modules/auth/logout.php");
     exit();
 }
-
-//Lấy tên nhóm quyền của người dùng (truy vấn riêng, không dùng JOIN)
 $sql2 = "SELECT group_name FROM user_groups WHERE group_level = '{$user['user_level']}'";
 $result2 = mysqli_query($con,$sql2);
 $group = mysqli_fetch_array($result2);
-//Bước 4: Xoá các biến có liên quan
+
 unset($sql, $sql2);
 ?>
 
