@@ -11,22 +11,21 @@ $page = isset($_GET['page']) ? $_GET['page'] : '';
     </li>
 
     <li>
-        <a href="javascript:void(0)" onclick="this.nextElementSibling.classList.toggle('open')">
+        <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=users">
             <span class="menu-icon"><img src="/quan-li-kho-nhap-xuat-hang-/assets/images/user.png" width="16" height="16" alt=""></span>
             <span>Quản lý người dùng</span>
-            <span class="arrow">▾</span>
         </a>
-        <ul class="submenu <?php if ($page == 'groups' || $page == 'add_group' || $page == 'edit_group' || $page == 'users' || $page == 'add_user' || $page == 'edit_user') echo 'open'; ?>">
+        <ul class="submenu">
             <li>
                 <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=groups"
                    class="<?php if ($page == 'groups' || $page == 'add_group' || $page == 'edit_group') echo 'active'; ?>">
-                    • Nhóm người dùng
+                    Nhóm người dùng
                 </a>
             </li>
             <li>
                 <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=users"
                    class="<?php if ($page == 'users' || $page == 'add_user' || $page == 'edit_user') echo 'active'; ?>">
-                    • Danh sách người dùng
+                    Danh sách người dùng
                 </a>
             </li>
         </ul>
@@ -41,22 +40,21 @@ $page = isset($_GET['page']) ? $_GET['page'] : '';
     </li>
 
     <li>
-        <a href="javascript:void(0)" onclick="this.nextElementSibling.classList.toggle('open')">
+        <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=products">
             <span class="menu-icon"><img src="/quan-li-kho-nhap-xuat-hang-/assets/images/product.png" width="16" height="16" alt=""></span>
             <span>Quản lý sản phẩm</span>
-            <span class="arrow">▾</span>
         </a>
-        <ul class="submenu <?php if ($page == 'products' || $page == 'add_product' || $page == 'edit_product') echo 'open'; ?>">
+        <ul class="submenu">
             <li>
                 <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=products"
                    class="<?php if ($page == 'products') echo 'active'; ?>">
-                    • Danh sách sản phẩm
+                    Danh sách sản phẩm
                 </a>
             </li>
             <li>
                 <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=add_product"
                    class="<?php if ($page == 'add_product') echo 'active'; ?>">
-                    • Thêm sản phẩm
+                    Thêm sản phẩm
                 </a>
             </li>
         </ul>
@@ -71,25 +69,23 @@ $page = isset($_GET['page']) ? $_GET['page'] : '';
     </li>
 
     <li>
-        <a href="javascript:void(0)" onclick="this.nextElementSibling.classList.toggle('open')">
+        <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=sales">
             <span class="menu-icon"><img src="/quan-li-kho-nhap-xuat-hang-/assets/images/sales.png" width="16" height="16" alt=""></span>
             <span>Quản lý bán hàng</span>
-            <span class="arrow">▾</span>
         </a>
-        <ul class="submenu <?php if ($page == 'sales' || $page == 'sale_add' || $page == 'sale_edit') echo 'open'; ?>">
+        <ul class="submenu">
             <li>
                 <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=sales"
                    class="<?php if ($page == 'sales') echo 'active'; ?>">
-                    • Danh sách đơn hàng
+                    Danh sách đơn hàng
                 </a>
             </li>
             <li>
                 <a href="/quan-li-kho-nhap-xuat-hang-/index.php?page=sale_add"
                    class="<?php if ($page == 'sale_add') echo 'active'; ?>">
-                    • Tạo đơn hàng mới
+                    Tạo đơn hàng mới
                 </a>
             </li>
         </ul>
     </li>
-
 </ul>

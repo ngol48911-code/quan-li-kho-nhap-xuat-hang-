@@ -5,6 +5,7 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
 }
+
 if ($_SESSION['user_level'] != 1 && $_SESSION['user_level'] != 2) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=sales");
     exit();
@@ -25,8 +26,10 @@ if (isset($_POST['btn_sua'])) {
 
     if ($ten_moi != "") {
         rename($thu_muc . $ten_cu, $thu_muc . $ten_moi);
+
         $sql_sua = "UPDATE media SET file_name = '$ten_moi' WHERE id = $id";
         mysqli_query($con, $sql_sua);
+
         $thong_bao = "<div class='media-alert media-alert-ok'>Đổi tên ảnh thành công!</div>";
     }
 }

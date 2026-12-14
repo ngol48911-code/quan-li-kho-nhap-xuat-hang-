@@ -5,6 +5,7 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/index.php");
     exit();
 }
+
 if ($_SESSION['user_level'] != 1 && $_SESSION['user_level'] != 2) {
     header("Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=sales");
     exit();
