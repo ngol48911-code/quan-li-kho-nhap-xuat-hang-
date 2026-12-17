@@ -21,7 +21,7 @@ if(isset($_POST['btn_add_group'])){
         }else{
             $sql_insert = "INSERT INTO user_groups (group_name, group_level, group_status) VALUES ('$group_name', $group_level, $group_status)";
             if (mysqli_query($con, $sql_insert)) {
-                header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=groups', true, 303);
+                header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=groups');
                 exit();
             } else {
                 $thong_bao = "Lỗi khi thêm: " . mysqli_error($con);

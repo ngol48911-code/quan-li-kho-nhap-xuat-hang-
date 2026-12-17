@@ -97,7 +97,7 @@ if (isset($_POST['btn_update_group'])) {
         background-color: #ffffff;
     }
     .o_nhap:focus {
-        outline: none;
+       
         border-color: #86b7fe;
     }
     .hang_nut {

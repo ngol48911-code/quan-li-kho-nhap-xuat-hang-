@@ -32,9 +32,7 @@ $result = mysqli_query($con, $sql);
         font-size: 18px;
         font-weight: 700;
     }
-    .khung_bang {
-        overflow-x: auto;
-    }
+   
     .bang_du_lieu {
         width: 100%;
         border-collapse: collapse;
