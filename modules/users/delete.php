@@ -18,15 +18,6 @@ if ($id == $_SESSION['user_id']) {
 }
 $sql_delete = "DELETE FROM users WHERE id = $id";
 
-if (mysqli_query($con, $sql_delete)) {
-    echo "<script>
-            alert('Xóa người dùng thành công!');
-            window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=users';
-          </script>";
-} else {
-    echo "<script>
-            alert('Lỗi khi xóa: " . mysqli_error($con) . "');
-            window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=users';
-          </script>";
-}
+mysqli_query($con, $sql_delete);
+header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=users');
 exit();

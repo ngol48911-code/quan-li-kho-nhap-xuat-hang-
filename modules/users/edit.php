@@ -45,14 +45,11 @@ if (isset($_POST['btn_edit_user'])) {
                                    status = $status
                                WHERE id = $id";
             }
-            if (mysqli_query($con, $sql_update)) {
-                echo "<script>
-                        alert('Cập nhật người dùng thành công!');
-                        window.location.href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=users';
-                      </script>";
-                exit();
-            } else {
-                $thong_bao = "Lỗi cập nhật: " . mysqli_error($con);
+        if (mysqli_query($con, $sql_update)) {
+            header('Location: /quan-li-kho-nhap-xuat-hang-/index.php?page=users');
+            exit();
+        } else {
+            $thong_bao = "Lỗi cập nhật: " . mysqli_error($con);
             }
         }
     }
