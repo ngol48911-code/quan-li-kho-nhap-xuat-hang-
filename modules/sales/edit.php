@@ -26,7 +26,6 @@ if (!empty($_POST['product_id']) &&
     $result = mysqli_query($con, $sql);
     $product = mysqli_fetch_array($result);
     $price = $product['sale_price'];
-
     $quantity = $product['quantity'];
 
     if ($product_id == $sale['product_id']) {
@@ -42,8 +41,8 @@ if (!empty($_POST['product_id']) &&
                     WHERE id = $product_id";
             mysqli_query($con, $sql);
         } else {
-            $sql = "UPDATE products SET quantity = quantity + " . $sale['qty'] . "
-                    WHERE id = " . $sale['product_id'];
+            $sql = "UPDATE products SET quantity = quantity + {$sale['qty']}
+                    WHERE id = {$sale['product_id']}";
             mysqli_query($con, $sql);
 
             $sql = "UPDATE products SET quantity = quantity - $qty

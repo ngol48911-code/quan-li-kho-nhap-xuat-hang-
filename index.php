@@ -40,7 +40,8 @@ switch ($page) {
     case 'delete_user':
         require_once './modules/users/delete.php';
         break;
-
+    
+    //SALES
     case 'sales':
         require_once './modules/sales/index.php';
         break;
