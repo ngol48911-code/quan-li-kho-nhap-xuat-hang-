@@ -10,6 +10,8 @@ $id = $_SESSION['user_id'];
 $url_profile = '/quan-li-kho-nhap-xuat-hang-/index.php?page=profile';
 $loi_thong_tin = "";
 $loi_mat_khau = "";
+$ok_thong_tin = "";
+$ok_mat_khau = "";
 
 //Lấy thông tin hiện tại
 $sql = "SELECT * FROM users WHERE id = '$id'";
@@ -39,11 +41,7 @@ if(isset($_POST['btn_update_profile'])){
             if(mysqli_query($con,$sql2)){
                 $_SESSION['name'] = $name;
                 $_SESSION['username'] = $username;
-                echo "<script>
-                        alert('Cập nhật thông tin cá nhân thành công!');
-                        window.location.href = '$url_profile';
-                      </script>";
-                exit();
+                $ok_thong_tin = "Cập nhật thông tin cá nhân thành công!";
             }else{
                 $loi_thong_tin = "Lỗi cập nhật: " . mysqli_error($con);
             }
@@ -68,11 +66,8 @@ if(isset($_POST['btn_change_password'])){
     }else{
         $sql3 = "UPDATE users SET password = '$mat_khau_moi' WHERE id = '$id'";
         if(mysqli_query($con,$sql3)){
-            echo "<script>
-                    alert('Đổi mật khẩu thành công!');
-                    window.location.href = '$url_profile';
-                  </script>";
-            exit();
+            $user['password'] = $mat_khau_moi;
+            $ok_mat_khau = "Đổi mật khẩu thành công!";
         }else{
             $loi_mat_khau = "Lỗi đổi mật khẩu: " . mysqli_error($con);
         }
@@ -108,6 +103,13 @@ unset($sql, $sql2, $sql3, $sql_check);
     .loi_thong_bao {
         background-color: #f8d7da;
         color: #842029;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+    }
+    .ok_thong_bao {
+        background-color: #d1e7dd;
+        color: #0f5132;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;
@@ -165,6 +167,9 @@ unset($sql, $sql2, $sql3, $sql_check);
             if($loi_thong_tin != ""){
                 echo "<div class = 'loi_thong_bao'>{$loi_thong_tin}</div>";
             }
+            if($ok_thong_tin != ""){
+                echo "<div class = 'ok_thong_bao'>{$ok_thong_tin}</div>";
+            }
             echo "
             <form action = '' method = 'POST'>
                 <div class = 'nhom_input'>
@@ -191,6 +196,9 @@ unset($sql, $sql2, $sql3, $sql_check);
             <?php
             if($loi_mat_khau != ""){
                 echo "<div class = 'loi_thong_bao'>{$loi_mat_khau}</div>";
+            }
+            if($ok_mat_khau != ""){
+                echo "<div class = 'ok_thong_bao'>{$ok_mat_khau}</div>";
             }
             echo "
             <form action = '' method = 'POST'>

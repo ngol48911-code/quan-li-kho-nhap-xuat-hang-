@@ -138,11 +138,7 @@ unset($sql, $sql2);
 
     <?php
     $chu_cai = mb_strtoupper(mb_substr($user['name'], 0, 1));
-    if ($group) {
-        $nhom_quyen = $group['group_name'];
-    } else {
-        $nhom_quyen = 'Cấp ' . $user['user_level'];
-    }
+    $nhom_quyen = $group['group_name'];
     if ($user['status'] == 1) {
         $trang_thai = "<span class = 'nhan nhan_xanh'>Hoạt động</span>";
     } else {
