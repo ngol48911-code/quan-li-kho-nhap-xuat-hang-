@@ -11,11 +11,9 @@ $thong_bao = "";
 
 if(isset($_POST['updated'])){
     $name = trim($_POST['name']);
-    //Bước 2: Tạo truy vấn và thực hiện truy vấn
     $sql2 = "UPDATE categories SET name = '$name' WHERE id = '$id'";
     //echo $sql2;
     if(mysqli_query($con,$sql2)){
-        //Bước 3: Xử lý kết quả trả về
         $thong_bao = "Update thành công";
     }
 }
