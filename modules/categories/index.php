@@ -127,7 +127,7 @@ $result = mysqli_query($con,$sql);
                       <td>{$row['name']}</td>
                       <td class = 'can_giua'>
                           <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=edit_category&id={$row['id']}' class = 'nut nut_sua'>Sửa</a>
-                          <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=delete_category&id={$row['id']}' class = 'nut nut_xoa' onclick = \"return confirm('Bạn có chắc chắn muốn xoá không?');\">Xoá</a>
+                          <a href = '/quan-li-kho-nhap-xuat-hang-/index.php?page=delete_category&id={$row['id']}' class = 'nut nut_xoa'>Xoá</a>
                       </td>
                       </tr>";
                 $i++;
